@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>critic tech — Homepage design concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDEBE6;color:#141414;font:400 17px/1.55 "Inter Tight",system-ui,sans-serif}
+  .wrap{max-width:1320px;margin:0 auto;padding:56px clamp(16px,3vw,40px) 80px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  h1{font-weight:800;font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.035em;margin:10px 0 16px}
+  .lead{max-width:66ch;color:#4A4A4A;margin:0 0 16px}
+  .rule{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 40px;padding:0;list-style:none}
+  .rule li{background:#141414;color:#EDEBE6;padding:8px 12px}
+  .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+  .card{grid-column:span 2;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid #D6D3CC;border-radius:4px;overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s}
+  .card.wide{grid-column:span 3}
+  .card:hover,.card:focus-visible{transform:translateY(-6px);border-color:#141414}
+  .card:focus-visible{outline:3px solid #141414;outline-offset:4px}
+  .swatch{height:220px;position:relative;overflow:hidden;display:grid;place-items:center}
+  .s1{background:#F1EDE4;color:#141311}
+  .s1 b{font:900 70px/1 "Inter Tight",sans-serif;letter-spacing:-.05em;transform:scaleX(.72)}
+  .s1 u{position:absolute;left:24px;bottom:34px;color:#C8261C;font:800 22px/1 "Inter Tight";text-decoration:underline 4px;text-underline-offset:6px}
+  .s1 em{position:absolute;right:26px;top:26px;color:#C8261C;font:italic 600 22px/1 Georgia,serif;transform:rotate(-5deg)}
+  .s2{background:#0B0C0E;color:#F2F2F2;background-image:radial-gradient(#2A2D33 1px,transparent 1.4px);background-size:14px 14px}
+  .s2 b{font:600 44px/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+  .s2 span{position:absolute;width:120px;height:120px;border:1.5px solid #D4FF3A;border-radius:50%;right:40px;top:36px;display:grid;place-items:center;color:#D4FF3A;font:600 13px/1.3 "JetBrains Mono",monospace;text-align:center}
+  .s3{background:#F6F5F1;color:#0E0E0E}
+  .s3 b{font:800 74px/1 "Inter Tight",sans-serif;letter-spacing:-.06em}
+  .s3 span{position:absolute;left:0;bottom:0;width:46%;height:36%;background:#2335FF}
+  .s4{background:#0F3B8C;color:#fff;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px}
+  .s4 b{font:700 46px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;border:1.5px dashed rgba(255,255,255,.8);padding:14px 20px;position:relative}
+  .s4 b::after{content:"412 × 76";position:absolute;left:0;right:0;top:-26px;text-align:center;font:600 11px/1 "JetBrains Mono",monospace;color:#FF6A13}
+  .s4 i{position:absolute;right:16px;bottom:14px;border:1px solid #fff;font:600 10px/1.5 "JetBrains Mono",monospace;padding:6px 8px;font-style:normal;text-align:left}
+  .s5{background:#F7F6F3;color:#121212}
+  .s5 .ask{width:82%;display:flex;flex-direction:column;gap:14px}
+  .s5 .q{font:700 30px/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
+  .s5 .in{border:1.5px solid #121212;border-radius:12px;padding:14px 16px;font:500 15px/1.3 "Inter Tight";display:flex;align-items:center;gap:2px}
+  .s5 .in i{width:2px;height:18px;background:#FF5A1F;display:inline-block}
+  .tag{display:inline-block;background:#C8261C;color:#fff;padding:3px 8px;margin-left:6px}
+  .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h2{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+  .body p{margin:0;color:#4A4A4A;font-size:16px}
+  .body dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+  .body dt{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6A6A6A;padding-top:3px}
+  .body dd{margin:0;color:#2E2E2E}
+  .open{margin-top:auto;padding-top:12px;font-weight:600}
+  .foot{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #CFCBC3;padding-top:20px}
+  .foot a{color:#141414}
+  @media (max-width:1100px){.card,.card.wide{grid-column:span 3}}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}.card,.card.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="mono">critic tech · website redesign · homepage concepts</p>
+  <h1>Five directions.<br>Pick one to build.</h1>
+  <p class="lead">Each concept is a working homepage demo. Following what the best award-winning sites do, every concept spends its biggest ideas in three places, and keeps the rest of the page clean and fast for visitors and leads:</p>
+  <ul class="rule mono"><li>1 · Loading moment</li><li>2 · Hero</li><li>3 · Second section</li></ul>
+
+  <div class="grid">
+    <a class="card wide" href="concept-1-newspaper.html">
+      <div class="swatch s1" aria-hidden="true"><em>approved.</em><b>critic tech.</b><u>a website ▾</u></div>
+      <div class="body">
+        <span class="mono">Concept 1</span>
+        <h2>The Broadsheet</h2>
+        <p>Editorial and witty. The name taken literally: we review everything.</p>
+        <dl>
+          <dt>Loading</dt><dd>The wordmark prints like a press, the red pen circles it: "approved."</dd>
+          <dt>Hero</dt><dd>Brief builder: "We build [a website] for [a resort] that [gets more bookings]". The preview rebuilds live, with a draft vs. final slider.</dd>
+          <dt>Section 2</dt><dd>"What's wrong with your current site?" Pick a problem and get an instant red-pen diagnosis that feeds your brief.</dd>
+          <dt>Extra</dt><dd>Critic mode: the page reviews itself with real measured stats.</dd>
+        </dl>
+        <span class="open">Open concept 1 →</span>
+      </div>
+    </a>
+    <a class="card wide" href="concept-2-premium-dark.html">
+      <div class="swatch s2" aria-hidden="true"><b>critic tech</b><span>{ } &lt;/&gt;<br>0 1 fn</span></div>
+      <div class="body">
+        <span class="mono">Concept 2</span>
+        <h2>Premium Dark</h2>
+        <p>A sleek, high-end tech company. The safest choice for winning bigger clients.</p>
+        <dl>
+          <dt>Loading</dt><dd>Boot scan: the wordmark decodes from code while checks tick, "review passed".</dd>
+          <dt>Hero</dt><dd>X-ray lens that follows your cursor and reveals the code under the surface.</dd>
+          <dt>Section 2</dt><dd>The Teardown: a product splits into design, front-end, API and cloud layers as you scroll, and each layer is clickable.</dd>
+        </dl>
+        <span class="open">Open concept 2 →</span>
+      </div>
+    </a>
+    <a class="card" href="concept-3-minimal-studio.html">
+      <div class="swatch s3" aria-hidden="true"><b>critic tech</b><span></span></div>
+      <div class="body">
+        <span class="mono">Concept 3</span>
+        <h2>Minimal Studio</h2>
+        <p>Bright, bold and typographic, like a top design studio.</p>
+        <dl>
+          <dt>Loading</dt><dd>The letters arrive wrong and get critiqued into place.</dd>
+          <dt>Hero</dt><dd>A giant wordmark whose letters react to your cursor.</dd>
+          <dt>Section 2</dt><dd>A messy layout you critique into a clean one.</dd>
+        </dl>
+        <span class="open">Open concept 3 →</span>
+      </div>
+    </a>
+    <a class="card" href="concept-4-blueprint.html">
+      <div class="swatch s4" aria-hidden="true"><b>critic tech</b><i>SHEET 01<br>SCALE 1:1</i></div>
+      <div class="body">
+        <span class="mono">Concept 4 <span class="tag">New</span></span>
+        <h2>Living Blueprint</h2>
+        <p>The site as an engineering drawing: precise, technical, trustworthy.</p>
+        <dl>
+          <dt>Loading</dt><dd>A plotter draws the logo with dimension lines and a title block.</dd>
+          <dt>Hero</dt><dd>A drafting cursor, and every element shows its real live measurements.</dd>
+          <dt>Section 2</dt><dd>Your project as a floor plan: click rooms, then switch from Blueprint to Built.</dd>
+        </dl>
+        <span class="open">Open concept 4 →</span>
+      </div>
+    </a>
+    <a class="card" href="concept-5-ask.html">
+      <div class="swatch s5" aria-hidden="true"><div class="ask"><span class="q">What are you building?</span><span class="in">I run a resort and need more bookings<i></i></span></div></div>
+      <div class="body">
+        <span class="mono">Concept 5 <span class="tag">New</span></span>
+        <h2>Ask critic tech</h2>
+        <p>A site you talk to. Shows off your AI skills, and every visit becomes a lead.</p>
+        <dl>
+          <dt>Loading</dt><dd>A cursor types "critic tech" while the status goes from connecting to online.</dd>
+          <dt>Hero</dt><dd>Say what you need. The page builds itself around your answer: services, a similar project, a plan, and a brief ready to send.</dd>
+          <dt>Section 2</dt><dd>"Watch us critique it": the first answer gets red-pen edits live into a better proposal.</dd>
+        </dl>
+        <span class="open">Open concept 5 →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>Where the ideas came from: <a href="inspiration.html">inspiration board (14 award-winning reference sites)</a></span>
+    <span class="mono">Design review · Dec 2026</span>
+  </div>
+</main>
+</body>
+</html>

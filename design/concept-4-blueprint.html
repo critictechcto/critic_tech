@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>critic tech — Concept 4 · Living Blueprint</title>
+<meta name="description" content="critic tech designs, checks and builds websites, apps, online stores and automation from Tamil Nadu — and builds its own software too.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<script>if(location.search.indexOf('nointro')<0)document.documentElement.classList.add('intro');</script>
+<style>
+:root{--bp:#0F3B8C;--bp2:#0B2F70;--or:#FF6A13;--paper:#F3F6FA;--ink:#0B1B3A;--mute:#42506B;--w:#fff;--w7:rgba(255,255,255,.78);--w3:rgba(255,255,255,.3);--w2:rgba(255,255,255,.18);
+--head:"Schibsted Grotesk",system-ui,sans-serif;--body:"Inter Tight","Schibsted Grotesk",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1);--navh:68px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--navh);-webkit-text-size-adjust:100%}
+html.intro{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.03em;line-height:1.02}
+p{margin:0}
+.mono{font-family:var(--mono);font-stretch:87.5%;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--bp)}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--or);color:var(--ink);padding:10px 14px;font-weight:600}
+.skip:focus{top:12px}
+.lc{text-transform:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grid{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.17) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.065) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.8em 1.3em;font:600 1rem/1 var(--head);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .5s var(--ease),background .3s,color .3s}
+.btn-or{background:var(--or);color:var(--ink);border-color:var(--or)}
+.btn-or:hover{transform:translateY(-2px);background:#ff7d33}
+.btn-ln{color:var(--w);border-color:var(--w7)}
+.btn-ln:hover{background:var(--w);color:var(--bp)}
+.btn svg{width:16px;height:16px}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--navh);background:var(--bp2);color:var(--w);border-bottom:1px solid var(--w3)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.35rem/1 var(--head);letter-spacing:-.04em}
+.brand svg{width:28px;height:28px}
+.nav-links{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.nav-links a{display:block;padding:10px 12px;text-decoration:none;font:500 .95rem/1 var(--body);color:var(--w7)}
+.nav-links a:hover{color:var(--w)}
+.nav .btn{min-height:42px;padding:.7em 1.1em;font-size:.95rem}
+.menu-btn{display:none;margin-left:auto;background:none;border:1.5px solid var(--w7);color:var(--w);min-height:42px;padding:0 14px;font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+@media (max-width:960px){.nav-links,.nav .btn{display:none}.menu-btn{display:block}
+ .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:var(--navh);left:0;right:0;background:var(--bp2);border-bottom:1px solid var(--w3);padding:12px 24px 24px}
+ .nav.open .nav-links a{padding:14px 0;font-size:1.1rem;border-bottom:1px solid var(--w2);color:var(--w)}
+ .nav.open .nav-cta{display:inline-flex;position:absolute;top:calc(var(--navh) + 330px);left:24px}}
+/* ===== intro ===== */
+#intro{display:none}
+html.intro #intro{display:block;position:fixed;inset:0;z-index:100;color:var(--w);transition:opacity .45s var(--ease),transform .5s var(--ease);transform-origin:50% 55%}
+html.intro-out #intro{opacity:0;transform:scale(1.08)}
+#intro .frame{position:absolute;inset:14px;border:1.5px solid var(--w7)}
+#intro .frame::after{content:"";position:absolute;inset:8px;border:1px solid var(--w3)}
+#intro .zone{position:absolute;font:500 10px/1 var(--mono);color:var(--w7)}
+#intro .ihead{position:absolute;left:36px;top:34px;color:var(--w7)}
+#intro .skipbtn{position:absolute;right:36px;top:28px;z-index:2;background:var(--bp2);color:var(--w);border:1.5px solid var(--w7);padding:10px 16px;font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#intro .skipbtn:hover{background:var(--w);color:var(--bp)}
+#intro svg.plot{position:absolute;inset:0;width:100%;height:100%}
+.plot .wm{font:700 150px/1 var(--head);letter-spacing:-6px;fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.45s var(--ease) .1s forwards}
+.plot .mk{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1.2s var(--ease) forwards}
+.plot .mk.c{stroke:var(--or);stroke-width:5;animation-delay:.7s}
+.plot .dim{opacity:0;animation:fade .35s var(--ease) forwards}
+.plot .dim line{stroke:rgba(255,255,255,.85);stroke-width:1}
+.plot .dim text{font:500 13px var(--mono);fill:#fff;letter-spacing:1px}
+.plot .d1{animation-delay:1.3s}.plot .d2{animation-delay:1.5s}.plot .d3{animation-delay:1.65s}
+.plot .head{animation:sweep 1.5s var(--ease) forwards}
+.plot .head line{stroke:var(--or);stroke-width:1.2}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes sweep{0%{transform:translateX(250px);opacity:1}85%{opacity:1}100%{transform:translateX(960px);opacity:0}}
+.tblock{position:absolute;right:30px;bottom:30px;opacity:0;animation:fade .3s var(--ease) 1.35s forwards;display:grid;grid-template-columns:auto auto auto;border:1.5px solid #fff;background:var(--bp2);font-family:var(--mono);font-stretch:87.5%;min-width:min(440px,calc(100vw - 60px))}
+.tblock div{padding:7px 10px;border:1px solid var(--w3);opacity:0;animation:fade .25s var(--ease) forwards}
+.tblock b{display:block;font-size:9px;letter-spacing:.1em;color:var(--w7);font-weight:500}
+.tblock span{font-size:12px;letter-spacing:.04em;color:#fff}
+.tblock .wide{grid-column:span 3;font-size:13px}
+.tblock svg{display:inline;width:14px;height:14px;vertical-align:-2px}
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;color:var(--w);min-height:clamp(640px,100svh,980px);padding:calc(var(--navh) + 56px) 0 72px;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--w7);margin-bottom:26px}
+.eyebrow span::before{content:"";display:inline-block;width:8px;height:8px;border:1.5px solid var(--or);margin-right:8px;vertical-align:0}
+.hero h1{font-size:clamp(2.5rem,5.3vw,5rem);font-weight:700;letter-spacing:-.045em;line-height:.98;max-width:13ch}
+.hero h1 .l2{display:block;margin-top:.18em;color:var(--w7);font-weight:600}
+.hero h1 .ck{color:#fff;box-shadow:inset 0 -.12em 0 var(--or)}
+.lead{margin-top:26px;font-size:1.15rem;max-width:34em;color:var(--w7)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hint{margin-top:30px;color:var(--w7);display:flex;align-items:center;gap:10px}
+.hint i{width:22px;height:1px;background:var(--or);display:inline-block}
+.ill{position:relative}
+.ill svg{width:100%;height:auto;overflow:visible}
+.ill .ln{fill:none;stroke:#fff;stroke-width:1.4}
+.ill .fl{fill:var(--bp);stroke:#fff;stroke-width:1.4}
+.ill .th{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+.ill .ac{fill:var(--or)}
+.ill .co circle{fill:var(--bp2);stroke:var(--or);stroke-width:1.5}
+.ill .co text,.ill .dt{font:600 12px var(--mono);fill:#fff;text-anchor:middle}
+.ill .dt{font-weight:500;font-size:11px}
+.ill .lead-l{stroke:var(--or);stroke-width:1;fill:none}
+.ill *{vector-effect:non-scaling-stroke}
+.parts{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--w3);display:grid;grid-template-columns:repeat(3,1fr)}
+.parts li{padding:12px 10px 0 0;font-size:.9rem;color:var(--w7);line-height:1.4}
+.parts b{display:block;color:#fff;font-weight:600}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--or);border-radius:50%;font:600 10px/1 var(--mono);color:#fff;margin-bottom:6px}
+.sheetbar{position:absolute;left:0;right:0;bottom:0;z-index:2;border-top:1px solid var(--w3);color:var(--w7)}
+.sheetbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.xh{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}
+.hero.xon .xh{opacity:1}
+.xh .h,.xh .v{position:absolute;background:rgba(255,106,19,.75)}
+.xh .h{left:0;right:0;height:1px;top:0}
+.xh .v{top:0;bottom:0;width:1px;left:0}
+.xh .rd{position:absolute;left:0;top:0;padding:4px 7px;background:var(--bp2);border:1px solid var(--or);font:500 11px/1 var(--mono);color:#fff;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.hero{cursor:crosshair}.hero a,.hero button{cursor:crosshair}}
+#measure{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#measure line{stroke:#fff;stroke-width:1}
+#measure .ml{stroke:var(--or)}
+#measure .mb{fill:rgba(255,106,19,.06);stroke:var(--or);stroke-dasharray:4 3}
+#measure text{font:600 11px var(--mono);fill:#fff;paint-order:stroke;stroke:var(--bp2);stroke-width:5px;stroke-linejoin:round;letter-spacing:.5px}
+#measure .tag rect{fill:var(--or)}
+#measure .tag text{fill:var(--ink);stroke:none}
+@media (max-width:980px){.hero h1{font-size:clamp(2.5rem,8vw,4.4rem)}.hero .wrap{grid-template-columns:1fr}.ill{max-width:620px}}
+/* ===== plan ===== */
+.planx{background-color:var(--bp2);color:var(--w);padding:110px 0 120px;border-top:1px solid var(--w3)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:end;margin-bottom:48px}
+.sec-head .mono{grid-column:1/-1;color:var(--w7)}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.9rem);font-weight:700;max-width:14ch}
+.sec-head p:not(.mono){max-width:36em;color:var(--w7);justify-self:end}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:32px;align-items:start}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;color:var(--w7)}
+.switch{display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:#fff;cursor:pointer;padding:6px 0;font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.switch .tr{width:54px;height:28px;border:1.5px solid #fff;position:relative;transition:background .4s}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;background:#fff;transition:transform .5s var(--ease),background .3s}
+.switch[aria-checked="true"] .tr{background:rgba(255,106,19,.25);border-color:var(--or)}
+.switch[aria-checked="true"] .tr::after{transform:translateX(26px);background:var(--or)}
+.switch .on{opacity:.55}.switch[aria-checked="true"] .on{opacity:1}.switch[aria-checked="true"] .off{opacity:.55}
+.plan{position:relative;aspect-ratio:840/580;container-type:inline-size;border:1px solid var(--w3);background:rgba(255,255,255,.02);transition:background-color .6s var(--ease)}
+.plan svg.walls{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s var(--ease)}
+.walls .wl{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:square}
+.walls .wi{stroke:#fff;stroke-width:2.6;fill:none}
+.walls .dr{stroke:rgba(255,255,255,.6);stroke-width:1;fill:none}
+.walls .dm line{stroke:rgba(255,255,255,.6);stroke-width:1}
+.walls text{font:500 11px var(--mono);fill:rgba(255,255,255,.8);text-anchor:middle;letter-spacing:1px}
+.walls .rf{fill:transparent;transition:fill .3s}
+.walls .rf.hot{fill:rgba(255,106,19,.16)}
+.room{position:absolute;left:calc(var(--x) / 840 * 100%);top:calc(var(--y) / 580 * 100%);width:calc(var(--w) / 840 * 100%);height:calc(var(--h) / 580 * 100%);background:none;border:0;padding:0;margin:0;color:#fff;cursor:pointer;text-align:left;font:inherit;z-index:3}
+.room .in{position:absolute;inset:7px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:max(6px,1.2cqw);border:1.5px solid transparent;transition:border-color .25s,background .25s}
+.room .rn{font:500 max(9px,1.2cqw)/1 var(--mono);color:var(--w7);letter-spacing:.06em}
+.room .rl{font:600 max(11px,1.9cqw)/1.1 var(--head);letter-spacing:-.01em}
+.room:hover .in,.room:focus-visible .in,.room[aria-pressed="true"] .in{border-color:var(--or)}
+.room[aria-pressed="true"] .rn::after{content:" ● SELECTED";color:var(--or)}
+.room:focus-visible{outline:none}
+.room:focus-visible .in{outline:3px solid var(--or);outline-offset:-1px}
+.built{position:absolute;inset:0;pointer-events:none;font-size:1.5cqw;color:var(--ink)}
+.bp{position:absolute;left:calc(var(--x) / 840 * 100%);top:calc(var(--y) / 580 * 100%);width:calc(var(--w) / 840 * 100%);height:calc(var(--h) / 580 * 100%);padding:.45em;clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ease) calc(var(--i) * 70ms)}
+.bp>div{height:100%;background:#fff;border:1px solid #D5DCE8;box-shadow:0 .3em 1em rgba(11,27,58,.12);overflow:hidden;position:relative}
+.plan.is-built{background-color:#E6ECF4}
+.plan.is-built svg.walls{opacity:0}
+.plan.is-built .bp{clip-path:inset(0)}
+.plan.is-built .room .in{justify-content:flex-start}
+.plan.is-built .room .rl,.plan.is-built .room .rn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.plan.is-built .room:hover .in,.plan.is-built .room[aria-pressed="true"] .in{border-color:var(--or);border-width:2px}
+/* mini UI */
+.u-bar{display:flex;gap:.3em;align-items:center;padding:.35em .6em;background:#EEF2F7;border-bottom:1px solid #D5DCE8;font-size:.7em;color:var(--mute)}
+.u-bar i{width:.6em;height:.6em;border-radius:50%;background:#C9D2DF}
+.u-bar span{margin-left:.6em;background:#fff;padding:.1em .8em;border-radius:1em}
+.u-site{display:grid;grid-template-columns:1fr 1fr;height:calc(100% - 1.6em)}
+.u-site .tx{padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em}
+.u-site .lg{font:700 .85em var(--head);letter-spacing:-.02em}
+.u-site h4{margin:0;font:700 1.45em/1.05 var(--head);letter-spacing:-.03em}
+.u-site p{font-size:.75em;color:var(--mute);line-height:1.35}
+.u-btn{align-self:flex-start;background:var(--or);color:var(--ink);font:600 .75em var(--head);padding:.5em .9em;border-radius:.3em}
+.u-site .pic{background:#2F6B5A;position:relative;overflow:hidden}
+.u-site .pic svg{position:absolute;inset:auto 0 0;width:100%;height:auto}
+.u-site .sun{position:absolute;width:2.4em;height:2.4em;border-radius:50%;background:#F7C873;top:1.2em;right:1.5em}
+.u-pad{padding:.8em 1em;display:flex;flex-direction:column;gap:.45em;height:100%}
+.u-h{font:700 .95em var(--head);letter-spacing:-.02em}
+.u-row{display:flex;justify-content:space-between;font-size:.75em;padding:.35em .5em;border:1px solid #D5DCE8;border-radius:.3em}
+.u-row.sel{border-color:var(--or);background:#FFF4EC}
+.u-pay{display:grid;grid-template-columns:1fr 1fr;gap:.4em .8em}
+.u-ser{font-size:.72em;line-height:1.35}
+.u-ser .u{color:#1B6B3A}.u-ser .t{color:#1A0DAB;font-size:1.25em;font-weight:500}.u-ser p{color:var(--mute)}
+.u-chat{display:flex;flex-direction:column;gap:.45em;font-size:.72em;line-height:1.3}
+.u-chat .q{align-self:flex-end;background:var(--ink);color:#fff;padding:.4em .7em;border-radius:.8em .8em .2em .8em;max-width:85%}
+.u-chat .a{background:#EEF2F7;padding:.4em .7em;border-radius:.8em .8em .8em .2em;max-width:92%}
+.u-bars{display:flex;align-items:flex-end;gap:.4em;flex:1;border-bottom:1px solid #D5DCE8;padding-top:.4em}
+.u-bars i{flex:1;background:#C9D6EA;height:var(--v)}
+.u-bars i.hi{background:var(--or)}
+.u-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.u-kp div{border:1px solid #D5DCE8;border-radius:.3em;padding:.3em .45em;font-size:.65em;color:var(--mute)}
+.u-kp b{display:block;font:700 1.5em var(--head);color:var(--ink)}
+.u-st{font-size:.72em;display:flex;align-items:center;gap:.5em;padding:.3em 0;border-bottom:1px solid #EEF2F7}
+.u-st i{width:.6em;height:.6em;border-radius:50%;background:#2E9B5F}
+.spec{border:1.5px solid #fff;background:var(--bp)}
+.spec-h{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--w3);color:var(--w7)}
+.spec-b{padding:22px 20px 24px}
+.spec h3{font-size:1.9rem;font-weight:700}
+.spec .svc{margin-top:8px;color:var(--w7)}
+.spec .svc b{color:#fff;font-weight:600}
+.spec p.what{margin-top:16px;font-size:1.02rem}
+.spec dl{margin:20px 0 0;display:grid;grid-template-columns:110px 1fr;border-top:1px solid var(--w3)}
+.spec dt,.spec dd{margin:0;padding:12px 0;border-bottom:1px solid var(--w3)}
+.spec dt{color:var(--w7)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--w7);padding:4px 8px;font:500 .68rem/1.2 var(--mono);font-stretch:87.5%}
+.spec .btn{margin-top:22px}
+.plan-note{margin-top:14px;color:var(--w7)}
+@media (max-width:1000px){.plan-grid{grid-template-columns:1fr}.sec-head{grid-template-columns:1fr}.sec-head p:not(.mono){justify-self:start}}
+@media (max-width:600px){.room .rn{display:none}.room .in{inset:3px;padding:4px}.room .rl{font-size:10px}.walls text{display:none}}
+/* ===== paper sections ===== */
+.paper{background:var(--paper);color:var(--ink)}
+.sec{padding:110px 0;border-bottom:1px solid #C9D2DF}
+.paper .sec-head .mono{color:var(--mute)}
+.paper .sec-head p:not(.mono){color:var(--mute)}
+.svc-list{border-top:2px solid var(--ink);list-style:none;margin:0;padding:0}
+.svc-list li{display:grid;grid-template-columns:90px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid #C9D2DF;align-items:baseline;transition:background .3s}
+.svc-list li:hover{background:#E9EEF5}
+.svc-list .no{color:var(--bp);font-weight:600}
+.svc-list h3{font-size:1.5rem;font-weight:700}
+.svc-list p{color:var(--mute)}
+.svc-list .del{color:var(--ink);line-height:1.8}
+.prod{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1.5px solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.card .dw{border-bottom:1px solid #C9D2DF;background-color:#F8FAFD;background-image:linear-gradient(#E3E9F2 1px,transparent 1px),linear-gradient(90deg,#E3E9F2 1px,transparent 1px);background-size:16px 16px;padding:10px}
+.card .dw svg{width:100%;height:auto}
+.dw .k{fill:none;stroke:var(--bp);stroke-width:1.4}
+.dw .kf{fill:var(--or)}
+.dw .kd{stroke:var(--bp);stroke-width:.8;opacity:.75}
+.dw text{font:500 8px var(--mono);fill:var(--bp);letter-spacing:.5px}
+.card .cb{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{font-size:1.6rem;font-weight:700}
+.status{border:1.5px solid var(--ink);padding:5px 8px;white-space:nowrap}
+.status.live{background:var(--ink);color:#fff}
+.card p{color:var(--mute)}
+.card .lnk{margin-top:auto;padding-top:10px;font-weight:600;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
+.work{border-top:2px solid var(--ink)}
+.work .row{display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.3fr) 30px;gap:20px;padding:24px 0;border-bottom:1px solid #C9D2DF;align-items:baseline}
+.work .row.hd{padding:12px 0;color:var(--mute)}
+.work .cl{font:700 1.35rem/1.15 var(--head);letter-spacing:-.02em}
+.work .sc{color:var(--mute)}
+.work .ar{color:var(--bp);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{padding:28px 24px 30px;border-right:1px solid #C9D2DF;position:relative;background:#fff}
+.steps li:last-child{border-right:0}
+.steps h3{font-size:1.7rem;font-weight:700;margin:14px 0 10px}
+.steps p{color:var(--mute)}
+.steps .crit{background:var(--ink);color:#fff;outline:3px solid var(--or);outline-offset:-3px}
+.steps .crit p{color:rgba(255,255,255,.82)}
+.steps .crit .mono{color:var(--or)}
+.steps .tag,.steps .crit .tag{display:inline-block;margin-top:14px;background:var(--or);color:var(--ink);padding:5px 8px}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(2.1rem,4.4vw,3.9rem);font-weight:700}
+.contact .intro-p{margin-top:18px;color:var(--mute);max-width:30em}
+.direct{margin-top:30px;border-top:1.5px solid var(--ink)}
+.direct a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #C9D2DF;text-decoration:none;font:600 1.15rem var(--head)}
+.direct a span{font-weight:400;color:var(--mute);font-size:.9rem}
+.direct a:hover{color:var(--bp)}
+.wo{border:1.5px solid var(--ink);background:#fff}
+.wo-h{display:grid;grid-template-columns:1fr auto auto;border-bottom:1.5px solid var(--ink)}
+.wo-h div{padding:12px 14px;border-left:1px solid #C9D2DF}
+.wo-h div:first-child{border-left:0;font:700 1.1rem var(--head);letter-spacing:-.01em}
+.wo-h b{display:block;font-weight:500;color:var(--mute);font-size:.6rem}
+.wo form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld.full{grid-column:1/-1}
+.fld label{color:var(--ink);font-weight:600}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1.5px solid #8794AB;padding:12px;border-radius:0;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--bp);outline:2px solid var(--bp);outline-offset:0}
+.fld textarea{min-height:120px;resize:vertical}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+.form-status{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.form-status:not(:empty)::before{content:"";width:10px;height:10px;background:var(--or)}
+/* footer */
+.foot{color:var(--w);padding:56px 0 90px}
+.tb{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border:1.5px solid #fff;background:var(--bp2)}
+.tb>div{padding:18px;border-right:1px solid var(--w3);border-bottom:1px solid var(--w3)}
+.tb>div:nth-child(4n){border-right:0}
+.tb b.mono{display:block;color:var(--w7);font-weight:500;margin-bottom:10px;font-size:.62rem}
+.tb .big{font:700 2.4rem/1 var(--head);letter-spacing:-.05em}
+.tb ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tb a{text-decoration:none;color:var(--w7)}
+.tb a:hover{color:#fff;text-decoration:underline}
+.tb .r2{grid-column:span 2}
+.tb .last{border-bottom:0}
+/* demo bar */
+.demo-bar{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;background:var(--bp2);border:1.5px solid #fff;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.demo-bar a{color:#fff;text-decoration:none;padding:10px 12px;min-width:34px;text-align:center;border-right:1px solid var(--w3)}
+.demo-bar a:last-child{border-right:0}
+.demo-bar a:hover{background:var(--bp)}
+.demo-bar a[aria-current="page"]{background:var(--or);color:var(--ink)}
+.demo-bar a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:900px){.svc-list li{grid-template-columns:60px 1fr;gap:8px 16px}.svc-list li>p,.svc-list li>.del{grid-column:2}
+ .prod{grid-template-columns:1fr}.work .row{grid-template-columns:44px 1fr;gap:4px 14px}.work .row>*:nth-child(n+3){grid-column:2}.work .row.hd{display:none}.work .ar{display:none}
+ .steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:1px solid #C9D2DF}
+ .contact{grid-template-columns:1fr}.tb{grid-template-columns:1fr 1fr}.tb>div{border-right:1px solid var(--w3)!important}.tb>div:nth-child(2n){border-right:0!important}.tb .r2{grid-column:span 2;border-right:0!important}}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.parts{grid-template-columns:1fr}.parts li{padding:10px 0;border-bottom:1px solid var(--w2)}
+ .steps{grid-template-columns:1fr}.steps li{border-right:0!important;border-bottom:1px solid #C9D2DF}.wo form{grid-template-columns:1fr;padding:18px}.wo-h{grid-template-columns:1fr 1fr}.wo-h div:first-child{grid-column:1/-1;border-bottom:1px solid #C9D2DF}.wo-h div:nth-child(2){border-left:0}
+ .tb{grid-template-columns:1fr}.tb>div{border-right:0!important}.tb .r2{grid-column:auto}.sheetbar .wrap span:nth-child(n+3){display:none}.demo-bar a{padding:9px 9px}.hero{padding-bottom:90px}.sec,.planx{padding:80px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}
+ .plot .wm,.plot .mk{stroke-dashoffset:0}.plot .dim,.tblock,.tblock div{opacity:1}.plot .head{display:none}html.intro-out #intro{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="intro" role="region" aria-label="Opening animation">
+  <button class="skipbtn" type="button" id="skipIntro">Skip intro →</button>
+  <div class="grid" style="position:absolute;inset:0"></div>
+  <div class="frame" aria-hidden="true"></div>
+  <span class="zone" style="left:50%;top:18px" aria-hidden="true">B</span><span class="zone" style="left:25%;top:18px" aria-hidden="true">A</span><span class="zone" style="left:75%;top:18px" aria-hidden="true">C</span>
+  <span class="zone" style="left:18px;top:50%" aria-hidden="true">2</span><span class="zone" style="right:18px;top:50%" aria-hidden="true">2</span>
+  <p class="ihead mono" aria-hidden="true">Plotter · Sheet 01 · <span id="pct">000</span>%</p>
+  <svg class="plot" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5z" fill="#fff"/></marker></defs>
+    <g transform="translate(600 175)">
+      <path class="mk" d="M-46 -26V-46H-26M26 -46H46V-26M46 26V46H26M-26 46H-46V26"/>
+      <path class="mk c" d="M-22 2 -6 18 24 -16"/>
+    </g>
+    <text id="iWord" class="wm" x="600" y="390" text-anchor="middle">critic tech</text>
+    <g class="head"><line x1="0" y1="240" x2="0" y2="440"/><circle cx="0" cy="240" r="5" fill="none" stroke="#FF6A13"/></g>
+    <g class="dim d1"><line id="dx0" x1="250" y1="410" x2="250" y2="455"/><line id="dx1" x1="950" y1="410" x2="950" y2="455"/><line id="dxl" x1="250" y1="445" x2="950" y2="445" marker-start="url(#ar)" marker-end="url(#ar)"/><text id="dxt" x="600" y="470" text-anchor="middle">W 700</text></g>
+    <g class="dim d2"><line id="dy0" x1="960" y1="285" x2="1005" y2="285"/><line id="dy1" x1="960" y1="390" x2="1005" y2="390"/><line id="dyl" x1="995" y1="285" x2="995" y2="390" marker-start="url(#ar)" marker-end="url(#ar)"/><text id="dyt" transform="translate(1022 338) rotate(-90)" text-anchor="middle">H 105</text></g>
+    <g class="dim d3"><line x1="600" y1="129" x2="600" y2="100"/><line x1="554" y1="104" x2="646" y2="104" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="600" y="92" text-anchor="middle">MARK 92 × 92</text></g>
+  </svg>
+  <div class="tblock" aria-hidden="true">
+    <div class="wide" style="animation-delay:1.45s"><b>PROJECT</b><span>critic tech — homepage</span></div>
+    <div style="animation-delay:1.55s"><b>SHEET</b><span>01</span></div>
+    <div style="animation-delay:1.63s"><b>SCALE</b><span>1:1</span></div>
+    <div style="animation-delay:1.71s"><b>DATE</b><span data-today>—</span></div>
+    <div style="animation-delay:1.79s"><b>DRAWN</b><span>critic tech</span></div>
+    <div style="animation-delay:1.87s"><b>CHECKED</b><span><svg viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#FF6A13" stroke-width="2.2"/></svg> passed</span></div>
+    <div style="animation-delay:1.95s"><b>STATUS</b><span>Ready to build</span></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="critic tech, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 8V2h6M20 2h6v6M26 20v6h-6M8 26H2v-6" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#FF6A13" stroke-width="2.6"/></svg>
+      critic tech
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks" id="menuBtn">Menu</button>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#plan">Floor plan</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-or nav-cta" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero grid" id="top" aria-labelledby="h1">
+  <div class="xh" aria-hidden="true"><div class="h"></div><div class="v"></div><div class="rd">X 0000 · Y 0000</div></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow mono"><span>Sheet 01 / 07</span><span>Tamil Nadu, India</span><span>Services + own products</span></p>
+      <h1 id="h1" data-measure="Headline">Every great product starts as a drawing. <span class="l2">We draw, <span class="ck">check</span>, then build.</span></h1>
+      <p class="lead" data-measure="Lead paragraph">critic tech designs and builds websites, apps, online stores and automation for businesses across India — and ships software of its own. Like any good critic, we review everything before it goes out the door.</p>
+      <div class="ctas">
+        <a class="btn btn-or" href="#contact" data-measure="Primary CTA">Start a project <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="btn btn-ln" href="#plan" data-measure="Secondary CTA">See the plans</a>
+      </div>
+      <p class="hint mono"><i></i><span id="hintTxt">Point at anything on this sheet — it measures itself</span></p>
+    </div>
+    <figure class="ill" data-measure="Illustration" style="margin:0">
+      <svg viewBox="60 50 660 540" role="img" aria-labelledby="illT">
+        <title id="illT">Line drawing of a laptop running a web app and a phone running a mobile app, with numbered callouts</title>
+        <defs>
+          <pattern id="keys" width="22" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="18" height="14" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".9"/></pattern>
+          <marker id="ar2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5z" fill="#fff"/></marker>
+        </defs>
+        <!-- base -->
+        <polygon class="fl" points="86.8,390 346.6,540 346.6,550 86.8,400"/>
+        <polygon class="fl" points="346.6,540 519.8,440 519.8,450 346.6,550"/>
+        <polygon class="fl" points="260,290 519.8,440 346.6,540 86.8,390"/>
+        <g transform="matrix(.866 .5 -.866 .5 260 290)">
+          <rect x="28" y="40" width="242" height="90" fill="url(#keys)"/>
+          <rect x="105" y="145" width="90" height="44" class="th"/>
+        </g>
+        <!-- screen -->
+        <polygon class="fl" points="260,90 519.8,240 519.8,440 260,290"/>
+        <g transform="matrix(.866 .5 0 1 260 90)">
+          <rect x="10" y="10" width="280" height="172" class="th"/>
+          <line x1="10" y1="28" x2="290" y2="28" class="th"/>
+          <rect x="18" y="16" width="26" height="5" class="ac"/>
+          <line x1="200" y1="19" x2="220" y2="19" class="th"/><line x1="228" y1="19" x2="248" y2="19" class="th"/><line x1="256" y1="19" x2="280" y2="19" class="th"/>
+          <rect x="18" y="40" width="118" height="9" fill="#fff"/><rect x="18" y="54" width="86" height="9" fill="#fff"/>
+          <line x1="18" y1="72" x2="128" y2="72" class="th"/><line x1="18" y1="78" x2="110" y2="78" class="th"/>
+          <rect x="18" y="88" width="46" height="13" class="ac"/>
+          <rect x="160" y="38" width="120" height="66" class="th"/><path d="M160 38 280 104M280 38 160 104" class="th"/>
+          <rect x="18" y="116" width="82" height="56" class="th"/><rect x="109" y="116" width="82" height="56" class="th"/><rect x="200" y="116" width="82" height="56" class="th"/>
+        </g>
+        <!-- phone -->
+        <polygon class="fl" points="606.4,310 667,345 674,341 613.3,306"/>
+        <polygon class="fl" points="667,345 674,341 674,491 667,495"/>
+        <g transform="matrix(.866 .5 0 1 606.4 310)">
+          <rect x="0" y="0" width="70" height="150" rx="9" class="fl"/>
+          <rect x="5" y="12" width="60" height="124" class="th"/>
+          <rect x="11" y="20" width="18" height="4" class="ac"/>
+          <rect x="11" y="32" width="48" height="34" class="th"/>
+          <rect x="11" y="72" width="40" height="5" fill="#fff"/><rect x="11" y="81" width="30" height="5" fill="#fff"/>
+          <line x1="11" y1="93" x2="58" y2="93" class="th"/><line x1="11" y1="99" x2="50" y2="99" class="th"/>
+          <rect x="11" y="110" width="48" height="12" class="ac"/>
+          <line x1="28" y1="142" x2="42" y2="142" class="th"/>
+        </g>
+        <!-- dimensions -->
+        <g>
+          <line x1="260" y1="90" x2="272" y2="69.2" class="th"/><line x1="519.8" y1="240" x2="531.8" y2="219.2" class="th"/>
+          <line x1="267" y1="77.9" x2="526.8" y2="227.9" stroke="#fff" stroke-width="1" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+          <text class="dt" transform="translate(404 145) rotate(30)">1440 PX</text>
+          <line x1="678" y1="341" x2="704" y2="341" class="th"/><line x1="678" y1="491" x2="704" y2="491" class="th"/>
+          <line x1="698" y1="341" x2="698" y2="491" stroke="#fff" stroke-width="1" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+          <text class="dt" transform="translate(714 416) rotate(-90)">390 × 844</text>
+        </g>
+        <!-- callouts -->
+        <path class="lead-l" d="M329 190 L230 130 H182"/><circle cx="329" cy="190" r="3" class="ac"/>
+        <g class="co"><circle cx="168" cy="130" r="14"/><text x="168" y="134.5">1</text></g>
+        <path class="lead-l" d="M638 395 L652 268"/><circle cx="638" cy="395" r="3" class="ac"/>
+        <g class="co"><circle cx="654" cy="252" r="14"/><text x="654" y="256.5">2</text></g>
+        <path class="lead-l" d="M300 418 L196 500 H150"/><circle cx="300" cy="418" r="3" class="ac"/>
+        <g class="co"><circle cx="136" cy="500" r="14"/><text x="136" y="504.5">3</text></g>
+      </svg>
+      <ol class="parts" data-measure="Parts list">
+        <li><span class="num" aria-hidden="true">1</span><b>Web app</b>Responsive, drawn at 1440 and 390</li>
+        <li><span class="num" aria-hidden="true">2</span><b>Mobile app</b>Android &amp; iOS, one codebase</li>
+        <li><span class="num" aria-hidden="true">3</span><b>Back office</b>Orders, billing, GST, reports</li>
+      </ol>
+    </figure>
+  </div>
+  <div class="sheetbar mono" aria-hidden="true"><div class="wrap"><span><span class="lc">critic tech</span> · General arrangement</span><span>Grid 24 px / 120 px</span><span>Scale 1:1</span><span>Rev. A</span></div></div>
+</section>
+
+<section class="planx grid" id="plan" aria-labelledby="planH" style="background-color:var(--bp2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Sheet 02 — Plan view</p>
+      <h2 id="planH">Your project, as a floor plan.</h2>
+      <p>Most client projects are the same house with different furniture. Pick a room to see what we build inside it — then flip the switch to see the finished thing.</p>
+    </div>
+    <div class="plan-grid">
+      <div>
+        <div class="toolbar">
+          <span class="mono">Ground floor · 6 rooms · Select one</span>
+          <button class="switch" type="button" role="switch" aria-checked="false" id="modeSw"><span class="off">Blueprint</span><span class="tr" aria-hidden="true"></span><span class="on">Built</span></button>
+        </div>
+        <div class="plan" id="plan-box">
+          <svg class="walls" viewBox="0 0 840 580" aria-hidden="true">
+            <g id="roomFills"></g>
+            <path class="wl" d="M40 150V40H800V520H40V200"/>
+            <path class="wi" d="M460 40V100M460 140V290M460 180H600M640 180H800M40 290H120M160 290H380M420 290H680M720 290H800M260 290V520M600 290V430M600 470V520"/>
+            <path class="dr" d="M40 200H90A50 50 0 0 0 40 150M460 140H500A40 40 0 0 0 460 100M120 290V330A40 40 0 0 0 160 290M380 290V330A40 40 0 0 0 420 290M680 290V330A40 40 0 0 0 720 290M600 180V220A40 40 0 0 0 640 180M600 470H640A40 40 0 0 0 600 430"/>
+            <path class="dr" d="M180 40V46M300 40V46M520 40V46M720 40V46M40 400H46"/>
+            <g class="dm">
+              <line x1="40" y1="14" x2="40" y2="30"/><line x1="460" y1="14" x2="460" y2="30"/><line x1="800" y1="14" x2="800" y2="30"/>
+              <line x1="40" y1="22" x2="460" y2="22"/><line x1="460" y1="22" x2="800" y2="22"/>
+              <line x1="40" y1="550" x2="260" y2="550"/><line x1="260" y1="550" x2="600" y2="550"/><line x1="600" y1="550" x2="800" y2="550"/>
+              <line x1="40" y1="542" x2="40" y2="558"/><line x1="260" y1="542" x2="260" y2="558"/><line x1="600" y1="542" x2="600" y2="558"/><line x1="800" y1="542" x2="800" y2="558"/>
+              <line x1="820" y1="40" x2="820" y2="520"/><line x1="812" y1="40" x2="828" y2="40"/><line x1="812" y1="290" x2="828" y2="290"/><line x1="812" y1="520" x2="828" y2="520"/>
+            </g>
+            <text x="250" y="17">4200</text><text x="630" y="17">3400</text>
+            <text x="150" y="572">2200</text><text x="430" y="572">3400</text><text x="700" y="572">2000</text>
+            <text transform="translate(836 165) rotate(-90)">2500</text><text transform="translate(836 405) rotate(-90)">2300</text>
+            <text transform="translate(28 175) rotate(-90)">ENTRY ▶</text>
+          </svg>
+          <div class="built" aria-hidden="true">
+            <div class="bp" style="--x:40;--y:40;--w:420;--h:250;--i:0"><div>
+              <div class="u-bar"><i></i><i></i><i></i><span>yourbrand.in</span></div>
+              <div class="u-site"><div class="tx"><span class="lg">yourbrand</span><h4>A quiet weekend in the hills.</h4><p>Cottages, breakfast and a fireplace. Book direct for the best rate.</p><span class="u-btn">Check dates</span></div>
+              <div class="pic"><span class="sun"></span><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 70 50 30 90 62 130 24 200 72V120H0z" fill="#3E8A72"/><path d="M0 95 60 66 120 92 170 70 200 84V120H0z" fill="#1F4F42"/></svg></div></div>
+            </div></div>
+            <div class="bp" style="--x:460;--y:40;--w:340;--h:140;--i:1"><div class="u-pad">
+              <span class="u-h">Checkout · ₹4,820</span>
+              <div class="u-pay"><span class="u-row sel">UPI <b>●</b></span><span class="u-row">Card</span><span class="u-row">Net banking</span><span class="u-row">Pay at stay</span></div>
+              <span class="u-btn">Pay ₹4,820</span>
+            </div></div>
+            <div class="bp" style="--x:460;--y:180;--w:340;--h:110;--i:2"><div class="u-pad u-ser">
+              <span class="u">yourbrand.in › cottages</span><span class="t">Hill cottages with breakfast | yourbrand</span><p>Wooden cottages 10 minutes from the lake. Free parking, early check-in on request.</p>
+            </div></div>
+            <div class="bp" style="--x:40;--y:290;--w:220;--h:230;--i:3"><div class="u-pad u-chat">
+              <span class="u-h" style="font-size:1.3em">Assistant</span>
+              <span class="q">Is breakfast included?</span>
+              <span class="a">Yes — with every room, 7:30 to 10. Shall I check dates for you?</span>
+              <span class="q">Next Saturday, 2 adults</span>
+              <span class="a">Two cottages free. Tap to hold one.</span>
+            </div></div>
+            <div class="bp" style="--x:260;--y:290;--w:340;--h:230;--i:4"><div class="u-pad">
+              <span class="u-h">Bookings this week</span>
+              <div class="u-kp"><div><b>Mon</b>arrivals</div><div><b>GST</b>invoices</div><div><b>CSV</b>export</div></div>
+              <div class="u-bars"><i style="--v:35%"></i><i style="--v:52%"></i><i style="--v:44%"></i><i style="--v:68%"></i><i style="--v:58%"></i><i class="hi" style="--v:92%"></i><i style="--v:80%"></i></div>
+            </div></div>
+            <div class="bp" style="--x:600;--y:290;--w:200;--h:230;--i:5"><div class="u-pad">
+              <span class="u-h">System</span>
+              <span class="u-st"><i></i>SSL certificate valid</span><span class="u-st"><i></i>Backup ran 02:00</span><span class="u-st"><i></i>Uptime monitored</span><span class="u-st"><i></i>Patches current</span>
+            </div></div>
+          </div>
+          <button class="room" type="button" data-room="fe" style="--x:40;--y:40;--w:420;--h:250"><span class="in"><span class="rn">R-01</span><span class="rl">Front-end</span></span></button>
+          <button class="room" type="button" data-room="pay" style="--x:460;--y:40;--w:340;--h:140"><span class="in"><span class="rn">R-02</span><span class="rl">Payments &amp; checkout</span></span></button>
+          <button class="room" type="button" data-room="seo" style="--x:460;--y:180;--w:340;--h:110"><span class="in"><span class="rn">R-03</span><span class="rl">SEO &amp; content</span></span></button>
+          <button class="room" type="button" data-room="ai" style="--x:40;--y:290;--w:220;--h:230"><span class="in"><span class="rn">R-04</span><span class="rl">AI assistant</span></span></button>
+          <button class="room" type="button" data-room="adm" style="--x:260;--y:290;--w:340;--h:230"><span class="in"><span class="rn">R-05</span><span class="rl">Admin &amp; dashboard</span></span></button>
+          <button class="room" type="button" data-room="host" style="--x:600;--y:290;--w:200;--h:230"><span class="in"><span class="rn">R-06</span><span class="rl">Hosting &amp; security</span></span></button>
+        </div>
+        <p class="plan-note mono">Dimensions in mm, for drama. Rooms are buttons — tab through them.</p>
+      </div>
+      <aside class="spec" aria-labelledby="specT">
+        <div class="spec-h mono"><span>Spec sheet</span><span id="specRef">R-01</span></div>
+        <div class="spec-b" aria-live="polite">
+          <h3 id="specT">Front-end</h3>
+          <p class="svc mono">Service: <b id="specSvc">Websites &amp; web apps</b></p>
+          <p class="what" id="specWhat">The screens your customers touch: home page, product pages, booking flow, account area. Designed mobile-first and tested on the budget Android phones most of your customers actually carry.</p>
+          <dl>
+            <dt class="mono">Tools</dt><dd><div class="chips" id="specTools"></div></dd>
+            <dt class="mono">You get</dt><dd id="specGet">Source code, design files, a style guide</dd>
+          </dl>
+          <a class="btn btn-or" href="#contact">Build this room <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="paper">
+<section class="sec" id="services" aria-labelledby="svcH">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="mono">Sheet 03 — Schedule of services</p><h2 id="svcH">What we build for clients.</h2><p>Six services, one team. Hire us for one room or the whole house — the same review step applies to all of it.</p></div>
+    <ol class="svc-list">
+      <li class="rv"><span class="no mono">S-01</span><h3>Websites &amp; web apps</h3><p>Sites that load fast on an ordinary phone, and web apps your staff actually open every morning.</p><span class="del mono">Design · CMS · Hosting · Analytics</span></li>
+      <li class="rv"><span class="no mono">S-02</span><h3>E-commerce</h3><p>Online stores with UPI, cards and cash on delivery — and a GST-correct invoice raised on every order.</p><span class="del mono">Catalogue · Payments · GST invoicing · Shipping</span></li>
+      <li class="rv"><span class="no mono">S-03</span><h3>Mobile apps</h3><p>Android and iOS apps for bookings, orders and field teams. One codebase, tested on real devices.</p><span class="del mono">Flutter · Push alerts · Offline mode</span></li>
+      <li class="rv"><span class="no mono">S-04</span><h3>AI &amp; automation</h3><p>Assistants that answer customers in English and Tamil, and workflows that stop your team copy-pasting between tools.</p><span class="del mono">WhatsApp bots · Document reading · Integrations</span></li>
+      <li class="rv"><span class="no mono">S-05</span><h3>Brand, video &amp; motion</h3><p>Logos, identity systems, product films and the small animations that make an interface feel looked-after.</p><span class="del mono">Identity · Guidelines · Video · Motion</span></li>
+      <li class="rv"><span class="no mono">S-06</span><h3>Growth: SEO &amp; ads</h3><p>Technical SEO, content that answers what people really search, and Google and Meta campaigns tracked to the enquiry.</p><span class="del mono">Audits · Content · Google Ads · Meta Ads</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="products" aria-labelledby="prH">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="mono">Sheet 04 — Own products</p><h2 id="prH">Software we make for ourselves.</h2><p>Building our own products keeps us honest: we live with the same decisions we ask clients to make. Names are working titles.</p></div>
+    <div class="prod">
+      <article class="card rv">
+        <div class="dw"><svg viewBox="0 0 240 140" aria-hidden="true"><path class="k" d="M80 14H150L166 30V128H80z M150 14V30H166"/><rect class="kf" x="90" y="24" width="26" height="5"/><path class="kd" d="M90 44H156M90 56H156M90 68H156M90 80H156M90 92H156M130 44V92"/><text x="90" y="112">GST 18%</text><path class="k" d="M134 104H160V116H134z"/><path class="kd" d="M64 14V128M60 14H68M60 128H68"/><text transform="translate(56 76) rotate(-90)" text-anchor="middle">A4</text><path class="kd" d="M80 134H166"/></svg></div>
+        <div class="cb"><div class="top"><h3>Ledgerline</h3><span class="status live mono">Public beta</span></div><p>Billing and GST invoicing for small businesses. Raise an invoice in seconds, file-ready reports at month end.</p><a class="lnk" href="#contact">Join the beta</a></div>
+      </article>
+      <article class="card rv">
+        <div class="dw"><svg viewBox="0 0 240 140" aria-hidden="true"><path class="k" d="M50 22H190V124H50z M50 40H190"/><path class="kd" d="M70 40V124M90 40V124M110 40V124M130 40V124M150 40V124M170 40V124M50 61H190M50 82H190M50 103H190"/><rect class="kf" x="111" y="62" width="58" height="19" opacity=".9"/><rect class="kf" x="71" y="83" width="38" height="19" opacity=".55"/><text x="88" y="34">MAR · ROOMS</text><path class="k" d="M66 14V28M174 14V28"/></svg></div>
+        <div class="cb"><div class="top"><h3>Footfall</h3><span class="status mono">Pilot</span></div><p>Bookings and a guest CRM for resorts and travel operators. Built from what we learned shipping hospitality sites.</p><a class="lnk" href="#contact">Ask about the pilot</a></div>
+      </article>
+      <article class="card rv">
+        <div class="dw"><svg viewBox="0 0 240 140" aria-hidden="true"><path class="k" d="M40 112A50 50 0 0 1 140 112"/><path class="kd" d="M90 112 118 78"/><circle class="kf" cx="90" cy="112" r="4"/><path class="k" d="M160 112V60M178 112V44M196 112V74"/><rect class="kf" x="174" y="44" width="8" height="68"/><path class="kd" d="M150 112H206M30 122H150"/><text x="66" y="132">SEO · ADS · SALES</text></svg></div>
+        <div class="cb"><div class="top"><h3>Pulseboard</h3><span class="status mono">2027</span></div><p>One dashboard for search rankings, ad spend and sales — so the question "is marketing working?" has a straight answer.</p><a class="lnk" href="#contact">Get notified</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="wkH">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="mono">Sheet 05 — Record of work</p><h2 id="wkH">Recently built.</h2><p>A few of the businesses we've drawn and built for. Ask us for the full story on any of them.</p></div>
+    <div class="work" role="table" aria-label="Recent work">
+      <div class="row hd mono" role="row"><span role="columnheader">No.</span><span role="columnheader">Client</span><span role="columnheader">Sector</span><span role="columnheader">What we built</span><span></span></div>
+      <div class="row rv" role="row"><span class="mono" role="cell">W-01</span><span class="cl" role="cell">Venus Water Heaters</span><span class="sc" role="cell">Manufacturing</span><span role="cell">Website &amp; product catalogue</span><span class="ar" aria-hidden="true">→</span></div>
+      <div class="row rv" role="row"><span class="mono" role="cell">W-02</span><span class="cl" role="cell">A hill-station resort</span><span class="sc" role="cell">Hospitality</span><span role="cell">Booking website &amp; SEO</span><span class="ar" aria-hidden="true">→</span></div>
+      <div class="row rv" role="row"><span class="mono" role="cell">W-03</span><span class="cl" role="cell">A computer components store</span><span class="sc" role="cell">Retail</span><span role="cell">E-commerce store</span><span class="ar" aria-hidden="true">→</span></div>
+      <div class="row rv" role="row"><span class="mono" role="cell">W-04</span><span class="cl" role="cell">A travel agency</span><span class="sc" role="cell">Travel</span><span role="cell">Website, branding &amp; video</span><span class="ar" aria-hidden="true">→</span></div>
+      <div class="row rv" role="row"><span class="mono" role="cell">W-05</span><span class="cl" role="cell">A creative agency</span><span class="sc" role="cell">Creative services</span><span role="cell">Identity &amp; website</span><span class="ar" aria-hidden="true">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="pcH">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="mono">Sheet 06 — Method</p><h2 id="pcH">Survey. Draw. Check. Build.</h2><p>The third step is the one in our name. Nothing reaches you until someone who didn't make it has tried to break it.</p></div>
+    <ol class="steps">
+      <li class="rv"><span class="mono">Step 01</span><h3>Survey</h3><p>We visit, call and read your numbers. What does the business actually need this software to do?</p></li>
+      <li class="rv"><span class="mono">Step 02</span><h3>Draw</h3><p>Wireframes, flows, a fixed scope and a fixed quote. You approve drawings, not guesses.</p></li>
+      <li class="rv crit"><span class="mono">Step 03 — the critic step</span><h3>Check</h3><p>Every screen, every line of code and every sentence is reviewed by someone who didn't write it: speed, accessibility, security, copy.</p><span class="tag mono">Where the name comes from</span></li>
+      <li class="rv"><span class="mono">Step 04</span><h3>Build</h3><p>We build, launch and stay for support. You keep the source code, the logins and the documentation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="ctH" style="border-bottom:0">
+  <div class="wrap contact">
+    <div class="rv">
+      <p class="mono" style="color:var(--mute);margin-bottom:14px">Sheet 07 — Work order</p>
+      <h2 id="ctH">Tell us what to draw.</h2>
+      <p class="intro-p">A few lines are enough. We reply within one working day with questions, or a first sketch of the plan. Prefer to talk? WhatsApp is fastest.</p>
+      <div class="direct">
+        <a href="https://wa.me/919444020862">WhatsApp <span>+91 94440 20862</span></a>
+        <a href="mailto:hello@critictech.com">Email <span>hello@critictech.com</span></a>
+      </div>
+    </div>
+    <div class="wo rv">
+      <div class="wo-h mono"><div>Work order</div><div><b>No.</b>CT-WO-DEMO</div><div><b>Date</b><span data-today>—</span></div></div>
+      <form id="woForm" novalidate>
+        <div class="fld"><label class="mono" for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="fld"><label class="mono" for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld full"><label class="mono" for="fWhat">What should we build?</label>
+          <select id="fWhat" name="what"><option>Website or web app</option><option>Online store (e-commerce)</option><option>Mobile app</option><option>AI assistant or automation</option><option>Brand, video or motion</option><option>SEO &amp; ads</option><option>Not sure yet — help me scope it</option></select></div>
+        <div class="fld full"><label class="mono" for="fMsg">Message</label><textarea id="fMsg" name="message" placeholder="What does your business do, and what should the new thing fix?"></textarea></div>
+        <div class="form-foot"><button class="btn btn-or" type="submit">Issue work order</button><p class="form-status" id="woStatus" role="status"></p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="foot grid" style="background-color:var(--bp2)">
+  <div class="wrap">
+    <div class="tb">
+      <div class="r2"><b class="mono">Drawn &amp; built by</b><span class="big">critic tech</span><p style="margin-top:10px;color:var(--w7)">Design and engineering studio, Tamil Nadu, India.</p></div>
+      <div><b class="mono">Sheets</b><ul><li><a href="#services">Services</a></li><li><a href="#products">Products</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><b class="mono">Company</b><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><b class="mono">Contact</b><ul><li><a href="https://wa.me/919444020862">+91 94440 20862</a></li><li><a href="mailto:hello@critictech.com">hello@critictech.com</a></li></ul></div>
+      <div><b class="mono">Legal</b><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+      <div class="last"><b class="mono">Checked</b><span class="mono" style="color:#fff">Every release</span></div>
+      <div class="last"><b class="mono">Sheet</b><span class="mono" style="color:#fff">07 of 07 · © 2026 <span class="lc">critic tech</span></span></div>
+    </div>
+  </div>
+</footer>
+
+<svg id="measure" aria-hidden="true"><defs><marker id="ma" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5z" fill="#FF6A13"/></marker></defs><g id="mg"></g></svg>
+
+<nav class="demo-bar" aria-label="Design concepts"><a href="index.html">All</a><a href="concept-1-newspaper.html">1</a><a href="concept-2-premium-dark.html">2</a><a href="concept-3-minimal-studio.html">3</a><a href="concept-4-blueprint.html" aria-current="page">4</a><a href="concept-5-ask.html">5</a></nav>
+
+<script>
+(() => {
+  const d = document, root = d.documentElement;
+  const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
+  root.classList.add('js');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // date stamps
+  const now = new Date(), MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const today = String(now.getDate()).padStart(2, '0') + ' ' + MON[now.getMonth()] + ' ' + now.getFullYear();
+  $$('[data-today]').forEach(e => { e.textContent = today; });
+
+  // ---------- intro ----------
+  const intro = $('#intro');
+  if (root.classList.contains('intro') && intro) {
+    const word = $('#iWord');
+    const setA = (id, o) => { const el = $('#' + id); for (const k in o) el.setAttribute(k, o[k]); };
+    const placeDims = () => {
+      let b; try { b = word.getBBox(); } catch (e) { return; }
+      if (!b || !b.width) return;
+      const x0 = b.x, x1 = b.x + b.width, yb = b.y + b.height + 18, top = b.y + b.height * .22, base = 390;
+      setA('dx0', { x1: x0, x2: x0, y1: yb - 14, y2: yb + 16 }); setA('dx1', { x1: x1, x2: x1, y1: yb - 14, y2: yb + 16 });
+      setA('dxl', { x1: x0, x2: x1, y1: yb + 8, y2: yb + 8 }); setA('dxt', { x: (x0 + x1) / 2, y: yb + 32 });
+      $('#dxt').textContent = 'W ' + Math.round(b.width) + ' · WORDMARK';
+      setA('dy0', { x1: x1 + 10, x2: x1 + 54, y1: top, y2: top }); setA('dy1', { x1: x1 + 10, x2: x1 + 54, y1: base, y2: base });
+      setA('dyl', { x1: x1 + 44, x2: x1 + 44, y1: top, y2: base });
+      setA('dyt', { transform: 'translate(' + (x1 + 70) + ' ' + (top + base) / 2 + ') rotate(-90)' });
+      $('#dyt').textContent = 'H ' + Math.round(base - top);
+    };
+    placeDims(); if (d.fonts) d.fonts.ready.then(placeDims);
+    const pct = $('#pct'), t0 = performance.now(), DUR = 2200;
+    const tick = t => { const p = RM ? 1 : Math.min(1, (t - t0) / DUR); pct.textContent = String(Math.round(p * 100)).padStart(3, '0'); if (p < 1 && intro.isConnected) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    // Plays on every load, ~2.6 s (2.2 s plot + 0.42 s settle). Only the Skip button ends it early; scroll is locked by html.intro.
+    let done = false, timer = 0;
+    const finish = () => { root.classList.remove('intro', 'intro-out'); intro.remove(); };
+    const end = fast => {
+      if (done) return; done = true; clearTimeout(timer);
+      if (RM) { finish(); return; } // reduced motion: still frame, removed without animation
+      root.classList.add('intro-out');
+      setTimeout(finish, fast ? 260 : 420);
+    };
+    timer = setTimeout(() => end(false), RM ? 2600 : DUR);
+    $('#skipIntro').addEventListener('click', () => end(true));
+  } else if (intro) intro.remove();
+
+  // ---------- nav menu ----------
+  const nav = $('#nav'), mb = $('#menuBtn');
+  const setMenu = open => { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); mb.textContent = open ? 'Close' : 'Menu'; };
+  mb.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('#navlinks a, .nav-cta').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
+
+  // ---------- hero: crosshair + self-measurement ----------
+  const hero = $('.hero'), xh = $('.xh', hero), xH = $('.h', xh), xV = $('.v', xh), xR = $('.rd', xh);
+  const mg = $('#mg');
+  let mEl = null;
+  const pad4 = n => String(Math.max(0, Math.round(n))).padStart(4, '0');
+  if (!FINE) $('#hintTxt').textContent = 'Tap the buttons — this sheet measures itself';
+  if (FINE) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.classList.add('xon');
+      xH.style.transform = 'translateY(' + y + 'px)'; xV.style.transform = 'translateX(' + x + 'px)';
+      const flip = x > r.width - 170;
+      xR.style.transform = 'translate(' + (flip ? x - 150 : x + 14) + 'px,' + (y + 14) + 'px)';
+      xR.textContent = 'X ' + pad4(x) + ' · Y ' + pad4(y);
+    });
+    hero.addEventListener('pointerleave', () => { hero.classList.remove('xon'); setM(null); });
+  }
+  function drawM() {
+    if (!mEl) { mg.innerHTML = ''; return; }
+    const r = mEl.getBoundingClientRect(), VW = root.clientWidth, VH = innerHeight;
+    if (r.bottom < 0 || r.top > VH) { mg.innerHTML = ''; return; }
+    const w = Math.round(r.width), h = Math.round(r.height), navB = 76;
+    const above = r.top - 34 > navB, y = above ? r.top - 14 : r.bottom + 14, e0 = above ? r.top - 4 : r.bottom + 4, e1 = above ? r.top - 22 : r.bottom + 22;
+    const left = r.left - 36 > 0, x = left ? r.left - 14 : r.right + 14, f0 = left ? r.left - 4 : r.right + 4, f1 = left ? r.left - 22 : r.right + 22;
+    const L = (a, b, c, e, k) => '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + e + '"' + (k ? ' class="ml" marker-start="url(#ma)" marker-end="url(#ma)"' : '') + '/>';
+    const name = (mEl.dataset.measure || 'Element').toUpperCase(), lab = name + ' · ' + w + ' × ' + h;
+    const tw = lab.length * 7.4 + 16, tx = Math.max(4, Math.min(r.right - tw, VW - tw - 4)), ty = above ? Math.min(r.bottom + 8, VH - 26) : Math.max(navB, r.top - 30);
+    mg.innerHTML = '<rect class="mb" x="' + r.left + '" y="' + r.top + '" width="' + r.width + '" height="' + r.height + '"/>' +
+      L(r.left, e0, r.left, e1) + L(r.right, e0, r.right, e1) + L(r.left, y, r.right, y, 1) +
+      '<text x="' + (r.left + r.right) / 2 + '" y="' + (above ? y - 6 : y + 15) + '" text-anchor="middle">' + w + ' PX</text>' +
+      L(f0, r.top, f1, r.top) + L(f0, r.bottom, f1, r.bottom) + L(x, r.top, x, r.bottom, 1) +
+      '<text transform="translate(' + (left ? x - 6 : x + 14) + ' ' + (r.top + r.bottom) / 2 + ') rotate(-90)" text-anchor="middle">' + h + ' PX</text>' +
+      '<g class="tag" transform="translate(' + tx + ' ' + ty + ')"><rect width="' + tw + '" height="20"/><text x="8" y="14">' + lab + '</text></g>';
+    const tg = mg.querySelector('.tag'), tt = tg.querySelector('text');
+    try { const rw = tt.getComputedTextLength() + 16, nx = Math.max(4, Math.min(r.right - rw, VW - rw - 4)); tg.querySelector('rect').setAttribute('width', rw); tg.setAttribute('transform', 'translate(' + nx + ' ' + ty + ')'); } catch (e) {}
+  }
+  function setM(el) { if (el === mEl) return; mEl = el; drawM(); }
+  const mEls = $$('[data-measure]', hero);
+  mEls.forEach(el => {
+    el.addEventListener('pointerenter', () => setM(el));
+    el.addEventListener('pointerleave', ev => { const to = ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-measure]'); setM(to && hero.contains(to) ? to : null); });
+    el.addEventListener('focusin', () => setM(el));
+    el.addEventListener('focusout', () => setM(null));
+  });
+  // nested: parts list inside illustration figure — let inner win
+  addEventListener('scroll', () => { if (mEl) drawM(); }, { passive: true });
+  addEventListener('resize', () => { if (mEl) drawM(); });
+
+  // ---------- floor plan ----------
+  const ROOMS = {
+    fe: { ref: 'R-01', name: 'Front-end', svc: 'Websites & web apps · Mobile apps', what: 'The screens your customers touch: home page, product pages, booking flow, account area. Designed mobile-first and tested on the budget Android phones most of your customers actually carry.', tools: ['Figma', 'HTML & CSS', 'React / Next.js', 'Flutter'], get: 'Source code, design files and a style guide', r: [40, 40, 420, 250] },
+    pay: { ref: 'R-02', name: 'Payments & checkout', svc: 'E-commerce', what: 'Cart, checkout and the unglamorous parts that must never break: UPI, cards, cash on delivery, refunds — and a GST invoice raised automatically on every order.', tools: ['Razorpay', 'UPI intent', 'Cashfree', 'GST e-invoice'], get: 'A tested checkout and a reconciliation report', r: [460, 40, 340, 140] },
+    seo: { ref: 'R-03', name: 'SEO & content', svc: 'Growth: SEO & ads', what: 'Page structure, schema markup, local listings and articles that answer what people in your district are actually searching for.', tools: ['Search Console', 'GA4', 'Schema.org', 'Business Profile'], get: 'A keyword map and a monthly plain-English report', r: [460, 180, 340, 110] },
+    ai: { ref: 'R-04', name: 'AI assistant', svc: 'AI & automation', what: 'A helper on your site or WhatsApp that answers from your own catalogue and policies — in English or Tamil — and hands over to a person when it should.', tools: ['WhatsApp Business API', 'LLM APIs', 'Retrieval over your docs'], get: 'An assistant with a hand-off rule and a review log', r: [40, 290, 220, 230] },
+    adm: { ref: 'R-05', name: 'Admin & dashboard', svc: 'Websites & web apps', what: 'Where your team edits products, confirms bookings, exports invoices and sees what sold today — with the right permissions for each person.', tools: ['PostgreSQL', 'Role-based access', 'CSV / Tally export'], get: 'Staff logins, roles and a training session', r: [260, 290, 340, 230] },
+    host: { ref: 'R-06', name: 'Hosting & security', svc: 'Websites & web apps', what: 'Hosting, SSL, daily backups, uptime monitoring and patching — so the site is still up at 2 a.m. in the middle of a sale.', tools: ['Cloudflare', 'AWS Mumbai', 'Daily backups', 'Uptime alerts'], get: 'Monitoring, backups and a written recovery plan', r: [600, 290, 200, 230] }
+  };
+  const fills = $('#roomFills'), NS = 'http://www.w3.org/2000/svg', rf = {};
+  for (const k in ROOMS) { const [x, y, w, h] = ROOMS[k].r, el = d.createElementNS(NS, 'rect'); el.setAttribute('class', 'rf'); el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('width', w); el.setAttribute('height', h); fills.appendChild(el); rf[k] = el; }
+  const rooms = $$('.room');
+  let sel = 'fe';
+  rooms.forEach(b => b.setAttribute('aria-label', ROOMS[b.dataset.room].ref + ', ' + ROOMS[b.dataset.room].name + ' — show spec sheet'));
+  function show(k) {
+    const R = ROOMS[k];
+    $('#specRef').textContent = R.ref; $('#specT').textContent = R.name; $('#specSvc').textContent = R.svc;
+    $('#specWhat').textContent = R.what; $('#specGet').textContent = R.get;
+    $('#specTools').innerHTML = R.tools.map(t => '<span>' + t + '</span>').join('');
+    for (const j in rf) rf[j].classList.toggle('hot', j === k);
+  }
+  function select(k) { sel = k; rooms.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === k))); show(k); }
+  rooms.forEach(b => {
+    const k = b.dataset.room;
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(k); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(sel); });
+    b.addEventListener('focus', () => show(k));
+    b.addEventListener('blur', () => show(sel));
+    b.addEventListener('click', () => select(k));
+  });
+  select('fe');
+  const sw = $('#modeSw'), box = $('#plan-box');
+  sw.addEventListener('click', () => { const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', String(on)); box.classList.toggle('is-built', on); });
+  if (/[?&]built/.test(location.search)) sw.click();
+
+  // ---------- form ----------
+  const form = $('#woForm'), st = $('#woStatus');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#fName'), m = $('#fEmail');
+    if (!n.value.trim()) { st.textContent = 'Please add your name.'; n.focus(); return; }
+    if (!m.value.trim() || !m.checkValidity()) { st.textContent = 'Please add a valid email.'; m.focus(); return; }
+    st.textContent = 'Work order received — demo, not sent.';
+    form.reset();
+  });
+
+  // ---------- reveal ----------
+  const rv = $$('.rv');
+  if (RM || !('IntersectionObserver' in window)) rv.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(e => io.observe(e));
+  }
+})();
+</script>
+</body>
+</html>

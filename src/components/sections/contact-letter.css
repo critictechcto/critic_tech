@@ -1,0 +1,86 @@
+/* ── ContactLetter (#contact) — mad-libs letter, prefix .cl- ── */
+
+.cl-grid { display: grid; gap: 56px; }
+.cl-grid > * { min-width: 0; }
+@media (min-width: 1000px) { .cl-grid { grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: start; } }
+.cl .h2 { margin: 20px 0 22px; }
+
+.cl-direct { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.cl-direct li { display: grid; grid-template-columns: 110px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.cl-direct span { font: 12px/1.9 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.cl-direct p { margin: 0; }
+.cl-direct a { text-decoration: none; border-bottom: 1px solid var(--line2); justify-self: start; transition: border-color 0.3s var(--ease); }
+.cl-direct a:hover { border-color: var(--lime-text); }
+
+/* the letter */
+/* the letter is a sheet of paper: dark = graphite card, light = white sheet */
+.cl { --cl-paper: var(--bg2); }
+:root[data-theme="light"] .cl { --cl-paper: var(--surface); }
+:root[data-theme="light"] .cl-letter { box-shadow: 0 40px 80px -48px var(--shadow); }
+.cl-letter { position: relative; border: 1px solid var(--line); border-radius: 16px; background: var(--cl-paper); padding: clamp(22px, 3.4vw, 44px); overflow: hidden; }
+.cl-body { font: 400 clamp(19px, 1.75vw, 25px)/2.05 var(--sans); letter-spacing: -0.02em; color: var(--fog); }
+.cl-body p { margin: 0; }
+.cl-body p + p { margin-top: 4px; }
+.cl-name-brand { color: var(--text); text-transform: none; }
+
+.cl-body input {
+  font: italic 400 1.1em/1.2 var(--serif); letter-spacing: 0; color: var(--lime-text);
+  background: transparent; border: 0; border-bottom: 2px solid color-mix(in srgb, var(--lime-text) 45%, transparent); border-radius: 0;
+  padding: 0 6px 1px 4px; margin: 0 2px; width: auto; max-width: 100%; min-width: 5ch;
+  field-sizing: content; transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.cl-body input::placeholder { color: var(--dim); opacity: 1; }
+.cl-body input:hover { background: color-mix(in srgb, var(--lime-text) 5%, transparent); }
+.cl-body input:focus { outline: none; border-bottom-color: var(--lime-text); background: color-mix(in srgb, var(--lime-text) 7%, transparent); }
+.cl-body input:focus-visible { outline: 2px solid var(--lime-text); outline-offset: 3px; border-radius: 4px; }
+.cl-body input[aria-invalid="true"] { border-bottom-color: var(--red); }
+
+.cl-chips { display: inline-flex; flex-wrap: wrap; gap: 8px; vertical-align: middle; margin: 4px 2px; }
+.cl-chip {
+  min-height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 999px; background: transparent;
+  color: var(--text); font: 500 13px/1 var(--mono); letter-spacing: 0.04em; cursor: pointer;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.cl-chip:hover { border-color: color-mix(in srgb, var(--line3) 91%, var(--text)); background: var(--bg3); }
+.cl-chip[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+
+.cl-msg { display: grid; gap: 10px; margin-top: 26px; }
+.cl-msg-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: baseline; }
+.cl-msg label { font-size: 14px; font-weight: 500; color: var(--fog); }
+.cl-msg label span { color: var(--dim); font-weight: 400; }
+.cl-attached { font: 12px/1.4 var(--mono); color: var(--lime-text); letter-spacing: 0.02em; }
+.cl-msg textarea {
+  width: 100%; min-height: 96px; resize: vertical; background: color-mix(in srgb, var(--bg) 67%, var(--bg2)); border: 1px solid var(--line2); border-radius: 10px;
+  color: var(--text); font: 15px/1.5 var(--sans); padding: 12px 14px; transition: border-color 0.3s var(--ease);
+}
+.cl-msg textarea::placeholder { color: var(--dim); }
+.cl-msg textarea:focus { outline: none; border-color: var(--lime-text); }
+.cl-msg textarea:focus-visible { outline: 2px solid var(--lime-text); outline-offset: 2px; }
+
+.cl-errs { list-style: none; margin: 18px 0 0; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--red) 40%, transparent); border-radius: 10px; color: color-mix(in srgb, var(--red) 70%, var(--text)); font-size: 14px; display: grid; gap: 4px; }
+.cl-errs li::before { content: "— "; }
+
+.cl-sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; }
+.cl-yours { color: var(--fog); font-size: 17px; }
+.cl-yours em { font: italic 400 1.2em var(--serif); color: var(--text); }
+.cl-status { margin: 14px 0 0; min-height: 1.4em; font: 13px/1.5 var(--mono); color: color-mix(in srgb, var(--red) 70%, var(--text)); }
+.cl-status:empty { margin: 0; min-height: 0; } /* stays rendered so the live region announces */
+.cl-status.ok { color: var(--lime-text); border: 1px solid color-mix(in srgb, var(--lime-text) 35%, transparent); border-radius: 8px; padding: 12px 14px; }
+
+/* the "Received" stamp */
+.cl-stamp {
+  position: absolute; right: clamp(16px, 3vw, 34px); top: clamp(16px, 2.6vw, 28px); z-index: 2;
+  border: 3px solid var(--lime-text); border-radius: 8px; color: var(--lime-text); padding: 8px 14px;
+  font: 600 clamp(18px, 2vw, 24px)/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  background: color-mix(in srgb, var(--cl-paper) 85%, transparent); transform: rotate(-10deg) scale(1.8); opacity: 0; pointer-events: none;
+  transition: transform 0.5s var(--ease), opacity 0.25s;
+}
+.cl-letter.is-sent .cl-stamp { opacity: 0.95; transform: rotate(-10deg) scale(1); }
+
+@media (max-width: 560px) {
+  .cl-body { line-height: 1.95; }
+  .cl-direct li { grid-template-columns: 96px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-stamp, .cl-chip, .cl-body input { transition: none; }
+}

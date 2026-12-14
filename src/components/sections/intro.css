@@ -1,0 +1,76 @@
+/* ── BootIntro: boot scan (ported from concept 2). html.intro-on is set before first paint by the inline script in layout.tsx ── */
+.intro { display: none; --intro-glow: 0 0 14px 1px rgba(212, 255, 58, 0.55), 0 0 46px 2px rgba(212, 255, 58, 0.22); --intro-hot-o: 0.5; --intro-skip-hover: #4a4e57; }
+/* light: the line is drawn in readable green with a highlighter-lime glow; the trail dots are softer */
+:root[data-theme="light"] .intro { --intro-glow: 0 0 10px 2px rgba(212, 255, 58, 0.95), 0 0 40px 6px rgba(212, 255, 58, 0.55); --intro-hot-o: 0.38; --intro-skip-hover: var(--line3); }
+html.intro-on, html.intro-on body { overflow: hidden; }
+.intro-on .intro {
+  display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  background: radial-gradient(circle at 11px 11px, var(--line2) 1px, transparent 1.3px) 0 0 / 22px 22px, var(--bg);
+  /* no-JS failsafe: fades itself out; cancelled (.intro-live) once the component has taken over */
+  animation: introKill 0.3s 3.6s forwards;
+}
+.intro-on .intro.intro-live { animation: none; }
+@keyframes introKill { to { opacity: 0; visibility: hidden; } }
+.intro.intro-out { opacity: 0; transition: opacity 0.4s var(--ease); }
+
+.intro-hot {
+  position: absolute; left: 0; right: 0; top: 0; height: 160px;
+  background: radial-gradient(circle at 11px 11px, var(--lime-text) 1.1px, transparent 1.5px) 0 0 / 22px 22px;
+  opacity: var(--intro-hot-o);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000);
+  transform: translate3d(0, -160px, 0); will-change: transform;
+}
+.intro-line {
+  position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--lime-text);
+  box-shadow: var(--intro-glow);
+  will-change: transform;
+}
+.intro-top, .intro-pct { position: absolute; left: var(--pad); margin: 0; font: 500 12px/1 var(--mono); letter-spacing: 0.06em; color: var(--dim); }
+.intro-top { top: 26px; text-transform: uppercase; }
+.intro-name { text-transform: none; }
+.intro-pct { bottom: 26px; }
+.intro-skip {
+  position: absolute; right: var(--pad); top: 16px; height: 36px; padding: 0 14px;
+  border: 1px solid var(--line2); border-radius: 8px; background: color-mix(in srgb, var(--bg2) 85%, transparent); color: var(--fog);
+  font: 500 12px/1 var(--mono); letter-spacing: 0.06em; cursor: pointer; transition: color 0.3s, border-color 0.3s;
+}
+.intro-skip:hover { color: var(--text); border-color: var(--intro-skip-hover); }
+
+.intro-mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 30px; padding: 0 20px; text-align: center; }
+.intro-word { display: flex; margin: 0; font: 600 clamp(52px, 11vw, 164px)/1 var(--sans); letter-spacing: -0.055em; color: var(--text); white-space: nowrap; }
+.intro-c { position: relative; display: inline-block; }
+.intro-c.intro-sp { width: 0.26em; }
+.intro-ch { visibility: hidden; }
+.intro-g { position: absolute; inset: 0; display: grid; place-items: center; font: 500 0.46em/1 var(--mono); letter-spacing: 0; color: var(--lime-text); }
+.intro-c:not(.intro-ok):not(.intro-sp)::before {
+  content: ""; position: absolute; left: 0.03em; right: 0.03em; top: 0.16em; bottom: 0.1em;
+  border: 1px solid color-mix(in srgb, var(--lime-text) 20%, transparent); border-radius: 3px;
+}
+.intro-c.intro-ok .intro-ch { visibility: visible; animation: introChIn 0.5s var(--ease); }
+.intro-c.intro-ok .intro-g { display: none; }
+@keyframes introChIn { from { color: var(--lime-text); opacity: 0.4; transform: translateY(0.04em); } }
+
+.intro-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; list-style: none; margin: 0; padding: 0; font: 500 12px/1 var(--mono); letter-spacing: 0.04em; color: var(--dim); }
+.intro-checks b { display: inline-block; width: 1em; margin-left: 6px; font-weight: 500; color: var(--line2); }
+.intro-checks .intro-tick { display: none; }
+.intro-checks li { transition: color 0.3s; }
+.intro-checks li.intro-ok { color: var(--text); }
+.intro-checks li.intro-ok b { color: var(--lime-text); }
+.intro-checks li.intro-ok .intro-dot { display: none; }
+.intro-checks li.intro-ok .intro-tick { display: inline; }
+.intro-checks .intro-pass { color: var(--lime-text); opacity: 0; transform: translateY(4px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
+.intro-checks .intro-pass.intro-ok { color: var(--lime-text); opacity: 1; transform: none; }
+
+/* reduced motion: the finished frame (also before hydration), held, then removed without animation */
+.intro-still .intro-line { transform: translate3d(0, 62vh, 0); }
+.intro-still .intro-hot { display: none; }
+.intro-still .intro-c .intro-ch { visibility: visible; }
+.intro-still .intro-c .intro-g, .intro-still .intro-c::before { display: none; }
+.intro-still .intro-checks li { color: var(--text); }
+.intro-still .intro-checks li b { color: var(--lime-text); }
+.intro-still .intro-checks .intro-dot { display: none; }
+.intro-still .intro-checks .intro-tick { display: inline; }
+.intro-still .intro-checks .intro-pass { color: var(--lime-text); opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .intro *, .intro.intro-out { transition: none !important; animation: none !important; }
+}

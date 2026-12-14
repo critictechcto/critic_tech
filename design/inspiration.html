@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critic Tech — design inspiration board</title>
+<style>
+  :root { --ink:#060A14; --navy:#061434; --rule:#26304A; --paper:#F3F0E8; --fog:#A3A9B8; --signal:#F35C29; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--paper); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { max-width:1280px; margin:0 auto; padding:64px 24px 24px; }
+  h1 { font:400 clamp(36px,5vw,64px)/1.05 Georgia, "Times New Roman", serif; margin:0 0 12px; }
+  h1 em { color:var(--signal); }
+  h2 { font:600 13px/1 ui-monospace, Consolas, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--signal); margin:48px 0 16px; }
+  p.lead { color:var(--fog); max-width:760px; margin:0; }
+  main { max-width:1280px; margin:0 auto; padding:0 24px 96px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:20px; }
+  .card { background:var(--navy); border:1px solid var(--rule); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; aspect-ratio:1200/630; object-fit:cover; display:block; background:#0b1430; }
+  .card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; }
+  .card h3 { margin:0; font-size:19px; }
+  .card h3 a { color:var(--paper); text-decoration:none; }
+  .card h3 a:hover { color:var(--signal); }
+  .award { font:12px/1.4 ui-monospace, Consolas, monospace; color:var(--fog); }
+  .card p { margin:0; color:#d6d3cb; font-size:15px; }
+  .take { margin-top:4px; font-size:14px; color:var(--paper); border-top:1px dashed var(--rule); padding-top:10px; }
+  .take b { color:var(--signal); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { color:var(--fog); font:600 12px/1 ui-monospace, Consolas, monospace; text-transform:uppercase; letter-spacing:.08em; }
+  .avoid li { color:var(--fog); margin:4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Where the <em>Critic's Lens</em> design comes from</h1>
+  <p class="lead">Reference sites found by researching Awwwards, CSS Design Awards, FWA, Webby and 2026 "best SaaS website" roundups.
+  Each card shows the site's own share image (loaded live from that site) and the specific idea we are borrowing for critictech.com — we borrow ideas and craft level, never their layouts, art or branding.</p>
+</header>
+<main>
+
+<h2>01 · Award winners (verified)</h2>
+<div class="grid">
+  <article class="card">
+    <img src="https://lusion.co/assets/meta/social_sharing.jpg" alt="Lusion website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://lusion.co" target="_blank" rel="noopener">Lusion v3 — lusion.co</a></h3>
+      <div class="award">Awwwards Site of the Year 2023 · FWA · CSSDA</div>
+      <p>Real-time WebGL physics, perfectly staggered motion timing.</p>
+      <div class="take"><b>We take:</b> the interactive WebGL hero → our "X-Ray Loupe" lens.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://www.igloo.inc/assets/images/social.jpg" alt="Igloo Inc website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://www.igloo.inc" target="_blank" rel="noopener">Igloo Inc — igloo.inc</a></h3>
+      <div class="award">Awwwards Site of the Year 2024 · Webby 2026</div>
+      <p>A company site "carved out of ice": tactile materials and scroll-driven 3D.</p>
+      <div class="take"><b>We take:</b> scroll-driven storytelling → our pinned "Teardown" scene.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/68eb91477bcf3ee7d055ab45_lando-OpenGraph.webp" alt="Lando Norris website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://landonorris.com" target="_blank" rel="noopener">Lando Norris — landonorris.com</a></h3>
+      <div class="award">Awwwards Site of the Year 2025 + Users' Choice</div>
+      <p>Cinematic intro that lands one clear message.</p>
+      <div class="take"><b>We take:</b> one bold message in the hero — "If you can imagine it, we can make it."</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://messenger.abeto.co/assets/images/social.jpg" alt="Messenger by abeto website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://messenger.abeto.co" target="_blank" rel="noopener">Messenger — abeto</a></h3>
+      <div class="award">Awwwards Developer Site of the Year 2025</div>
+      <p>Interactive real-time 3D with serious engineering.</p>
+      <div class="take"><b>We take:</b> the engineering bar — 3D that stays fast (lazy-loaded, paused off-screen).</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://cdn.prod.website-files.com/66c503d081b2f012369fc5d2/675afe21a3d123e2ef72f69a_Home.png" alt="Dropbox Brand website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://brand.dropbox.com" target="_blank" rel="noopener">Dropbox Brand — brand.dropbox.com</a></h3>
+      <div class="award">CSS Design Awards Website of the Year 2025</div>
+      <p>Strict type, spacing and navigation consistency across a large site.</p>
+      <div class="take"><b>We take:</b> the Swiss grid + one design system used on every page.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://a.storyblok.com/f/337048/1600x960/af6630c057/social-image.webp" alt="Terminal Industries website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://terminal-industries.com" target="_blank" rel="noopener">Terminal Industries</a></h3>
+      <div class="award">Awwwards Site of the Day (Sep 2025) · CSSDA WOTD</div>
+      <p>A tech company telling its story with award-level CSS scroll — no heavy WebGL needed.</p>
+      <div class="take"><b>We take:</b> closest match to Critic Tech — premium motion that stays light and fast.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://basement.studio/images/opengraph-image.gif" alt="basement.studio website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://basement.studio" target="_blank" rel="noopener">basement.studio</a></h3>
+      <div class="award">Awwwards SOTD + Developer Award (Apr 2025)</div>
+      <p>A dev/design studio (clients: Vercel, Linear, Cursor) with a separate Lab and Ventures.</p>
+      <div class="take"><b>We take:</b> how a studio presents client work AND its own ventures side by side.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://immersive-g.com/images/share/immersive-garden.jpg" alt="Immersive Garden website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://immersive-g.com" target="_blank" rel="noopener">Immersive Garden</a></h3>
+      <div class="award">Awwwards Agency of the Year 2025</div>
+      <p>Scroll-scrubbed camera paths through 3D scenes.</p>
+      <div class="take"><b>We take:</b> scroll-scrubbed layer reveal inside the Teardown.</div>
+    </div>
+  </article>
+</div>
+
+<h2>02 · Product &amp; SaaS benchmarks</h2>
+<div class="grid">
+  <article class="card">
+    <img src="https://linear.app/api/og/main?title=Linear&amp;v=4" alt="Linear website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://linear.app" target="_blank" rel="noopener">Linear — linear.app</a></h3>
+      <div class="award">Industry benchmark for product sites</div>
+      <p>Restrained dark UI with a live product demo, no sign-up needed.</p>
+      <div class="take"><b>We take:</b> dark, calm, precise UI + live mini-demos on product cards.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/stripe.37119086.jpg" alt="Stripe website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://stripe.com" target="_blank" rel="noopener">Stripe — stripe.com</a></h3>
+      <div class="award">Industry benchmark</div>
+      <p>WebGL gradient hero and 3D globe — widely copied.</p>
+      <div class="take"><b>We take:</b> the lesson NOT to clone its gradient; WebGL must mean something (our lens does).</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg" alt="Raycast website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://www.raycast.com" target="_blank" rel="noopener">Raycast — raycast.com</a></h3>
+      <div class="award">Industry benchmark</div>
+      <p>Dark, dense layout with sharp accent colours, matching the app.</p>
+      <div class="take"><b>We take:</b> one sharp accent (our brand orange #F35C29) on a dark base.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://resend.com/static/cover.jpg" alt="Resend website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://resend.com" target="_blank" rel="noopener">Resend — resend.com</a></h3>
+      <div class="award">Industry benchmark</div>
+      <p>Huge bold type, minimal grid, developer-grade craft.</p>
+      <div class="take"><b>We take:</b> editorial large headlines with small mono labels.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://incident.io/opengraph-image.png?opengraph-image.2xjszfuhrig11.png" alt="incident.io website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://incident.io" target="_blank" rel="noopener">incident.io</a></h3>
+      <div class="award">Best SaaS websites 2026 roundup</div>
+      <p>One repeated template per product so a multi-product suite reads as one platform.</p>
+      <div class="take"><b>We take:</b> one product page template reused for every Critic Tech product.</div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="https://evilmartians.com/images/social.jpg" alt="Evil Martians website preview" loading="lazy">
+    <div class="body">
+      <h3><a href="https://evilmartians.com" target="_blank" rel="noopener">Evil Martians — evilmartians.com</a></h3>
+      <div class="award">Closest services + products model</div>
+      <p>A consultancy that also sells its own products and open-source tools, each with proof.</p>
+      <div class="take"><b>We take:</b> the site structure — Services and Products as separate sections, each with its own proof.</div>
+    </div>
+  </article>
+</div>
+
+<h2>03 · How it all maps into our design</h2>
+<table>
+  <thead><tr><th>Critic Tech feature</th><th>Inspired by</th></tr></thead>
+  <tbody>
+    <tr><td>"X-Ray Loupe" interactive hero lens</td><td>Lusion, Messenger (abeto)</td></tr>
+    <tr><td>"The Teardown" pinned scroll scene</td><td>Igloo Inc, Immersive Garden, Terminal Industries</td></tr>
+    <tr><td>Dark base + one sharp brand accent</td><td>Linear, Raycast</td></tr>
+    <tr><td>Editorial serif headlines + mono labels on a Swiss grid</td><td>Resend, Dropbox Brand</td></tr>
+    <tr><td>Products as spec-sheet cards with live mini-demos, one template per product</td><td>Linear, incident.io</td></tr>
+    <tr><td>Separate Services vs Products sections, each with proof</td><td>Evil Martians, basement.studio</td></tr>
+    <tr><td>Case studies as "Reviews" with a verdict score (our own twist on the name)</td><td>Original idea</td></tr>
+  </tbody>
+</table>
+
+<h2>04 · Trends we deliberately avoid (overused in 2026)</h2>
+<ul class="avoid">
+  <li>Purple/blue aurora gradients and Stripe-gradient clones</li>
+  <li>Glassmorphism everywhere, glowing spotlight borders on bento cards</li>
+  <li>Magnetic buttons, custom cursor dots, text-scramble effects</li>
+  <li>Infinite logo marquees, autoplay hero videos, auto-rotating carousels</li>
+</ul>
+
+</main>
+</body>
+</html>

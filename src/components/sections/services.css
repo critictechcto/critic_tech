@@ -1,0 +1,41 @@
+/* ── Services (#services) — ported from concept-2 "services" ── */
+.svc-list { list-style: none; border-top: 1px solid var(--line); }
+.svc { border-bottom: 1px solid var(--line); transition: background 0.5s var(--ease); }
+.svc.rv { transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), background 0.5s var(--ease); transition-delay: var(--d, 0s), var(--d, 0s), 0s; }
+.svc[data-open="true"] { background: linear-gradient(90deg, var(--bg2), transparent 85%); }
+.svc-head {
+  width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.3fr) 28px;
+  align-items: center; gap: 20px; padding: 28px 0; background: none; border: 0; color: inherit;
+  text-align: left; font: inherit; cursor: pointer;
+}
+.svc-n { font: 500 13px var(--mono); color: var(--dim); transition: color 0.4s; }
+.svc[data-open="true"] .svc-n { color: var(--lime-text); }
+.svc-t { font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.035em; line-height: 1.1; font-weight: 500; }
+.svc-s { color: var(--fog); font-size: 15px; }
+.svc-x { position: relative; width: 14px; height: 14px; justify-self: end; transition: transform 0.6s var(--ease); }
+.svc-x::before, .svc-x::after { content: ""; position: absolute; left: 0; right: 0; top: 6.5px; height: 1.5px; background: var(--fog); }
+.svc-x::after { transform: rotate(90deg); }
+.svc[data-open="true"] .svc-x { transform: rotate(45deg); }
+.svc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease); }
+.svc[data-open="true"] .svc-body { grid-template-rows: 1fr; }
+/* collapsed content is hidden from assistive tech too (visibility flips after the close animation) */
+.svc-body > div { overflow: hidden; visibility: hidden; transition: visibility 0s linear 0.7s; }
+.svc[data-open="true"] .svc-body > div { visibility: visible; transition-delay: 0s; }
+.svc-caps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0 0 30px 84px; list-style: none;
+  background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.svc-caps li { background: var(--bg); padding: 16px; font-size: 14px; color: var(--text); line-height: 1.45; }
+:root[data-theme="light"] .svc-caps li { background: var(--surface); }
+.svc-caps li::before { content: "—"; display: block; font: 12px var(--mono); color: var(--dim); margin-bottom: 8px; }
+.svc-stack { margin: -14px 0 30px 84px; font: 12px var(--mono); color: var(--dim); }
+@media (max-width: 899px) {
+  .svc-head { grid-template-columns: 40px 1fr 20px; gap: 12px; padding: 22px 0; }
+  .svc-s { grid-column: 2 / 3; grid-row: 2; font-size: 14px; }
+  .svc-caps { grid-template-columns: 1fr 1fr; margin-left: 0; }
+  .svc-stack { margin-left: 0; }
+}
+@media (max-width: 520px) { .svc-caps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .svc, .svc.rv, .svc-n, .svc-x, .svc-body, .svc-body > div { transition: none; }
+}

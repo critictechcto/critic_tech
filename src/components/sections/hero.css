@@ -1,0 +1,54 @@
+/* ── Hero: x-ray lens (ported from concept 2) ── */
+/* canvas palette: read by Hero.tsx at draw time and re-read on the ct:theme event. Plain colours only (the canvas parses them). */
+.hero { --hero-dot: var(--line2); --hero-halo: #7a7f88; --hero-glyph: var(--lime-text); --hero-tag: var(--fog); --hero-lens: rgba(212, 255, 58, 0.035); --hero-ring: rgba(212, 255, 58, 0.8); }
+:root[data-theme="light"] .hero { --hero-halo: #6b6f77; --hero-lens: rgba(212, 255, 58, 0.3); --hero-ring: rgba(74, 106, 0, 0.75); }
+.hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 120px 0 96px; border-bottom: 1px solid var(--line); }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 42%, transparent 66%); }
+.hero-in { position: relative; z-index: 1; width: 100%; }
+.hero h1 { font-size: clamp(46px, 7.6vw, 112px); line-height: 0.96; letter-spacing: -0.05em; margin: 26px 0 28px; max-width: 12ch; text-wrap: balance; }
+.hero h1 em { color: var(--lime-text); }
+.hero .lede { font-size: clamp(17px, 1.4vw, 19px); max-width: 44ch; margin: 0; }
+.hero .eyebrow { margin: 0; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero-foot { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 1; display: flex; justify-content: flex-start; gap: 48px; font: 12px var(--mono); color: var(--dim); letter-spacing: 0.04em; }
+.hero-foot a { text-decoration: none; }
+.hero-foot a:hover { color: var(--text); }
+
+/* entrance: driven by .hero-go (added at the intro hand-off, or right away); always ends at full contrast */
+.js .hero:not(.hero-go) .hero-hv { opacity: 0; animation: heroHvShow 0.6s 4s forwards; }
+.hero.hero-go .hero-hv { animation: heroHvIn 1s var(--ease) both; animation-delay: var(--d, 0s); }
+.hero.hero-go h1.hero-hv { animation-name: heroH1In; animation-duration: 1.15s; }
+@keyframes heroHvIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes heroH1In { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(14px); } to { opacity: 1; clip-path: inset(-30% -10% -40% -10%); transform: none; } }
+@keyframes heroHvShow { to { opacity: 1; } }
+.hero.hero-settled .hero-hv, .hero.hero-settled h1.hero-hv { animation: none; opacity: 1; transform: none; clip-path: none; }
+
+/* x-ray of the copy: a wireframe twin, shown only inside the lens; the real copy gets a matching hole */
+.hero-xr { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; align-items: center; padding: 120px 0 96px; visibility: hidden; clip-path: circle(var(--xr, 0px) at var(--lx, 0px) var(--ly, 0px)); }
+.hero.hero-xr-on .hero-xr { visibility: visible; }
+.hero.hero-xr-on > .hero-in {
+  -webkit-mask-image: radial-gradient(circle at var(--mx, 0px) var(--my, 0px), transparent var(--xr, 0px), #000 calc(var(--xr, 0px) + 1px));
+  mask-image: radial-gradient(circle at var(--mx, 0px) var(--my, 0px), transparent var(--xr, 0px), #000 calc(var(--xr, 0px) + 1px));
+}
+.hero-xr-in .eyebrow { color: var(--lime-text); }
+.hero-xr-in .eyebrow::before { background: transparent; outline: 1px solid var(--lime-text); }
+.hero-xr-in [data-x] { position: relative; outline: 1px dashed color-mix(in srgb, var(--lime-text) 55%, transparent); outline-offset: 5px; }
+.hero-xr-in [data-x]::after { content: attr(data-x); position: absolute; left: -6px; bottom: calc(100% + 9px); font: 500 10px/1 var(--mono); letter-spacing: 0.02em; text-transform: none; font-style: normal; color: var(--ink); background: var(--lime); padding: 3px 5px; border-radius: 3px; white-space: nowrap; -webkit-text-stroke: 0; }
+.hero-xr-in h1 { color: transparent; -webkit-text-stroke: 1px var(--lime-text); background: repeating-linear-gradient(180deg, transparent 0 calc(1lh - 1px), color-mix(in srgb, var(--lime-text) 25%, transparent) calc(1lh - 1px) 1lh); }
+.hero-xr-in h1[data-x]::after { left: auto; right: -6px; }
+.hero-xr-in .eyebrow, .hero-xr-in .hero-ctas { width: fit-content; }
+.hero-xr-in h1 em { color: transparent; -webkit-text-stroke: 1px var(--lime-text); outline-style: dotted; outline-offset: 2px; }
+.hero-xr-in h1 em[data-x]::after { bottom: auto; top: calc(100% + 8px); left: auto; right: -2px; }
+.hero-xr-in .lede { color: color-mix(in srgb, var(--lime-text) 80%, transparent); }
+.hero-xr-in .btn { background: transparent; border: 1px dashed var(--lime-text); color: var(--lime-text); }
+
+@media (max-width: 999px) {
+  .hero, .hero-xr { align-items: flex-end; }
+  .hero::after { background: linear-gradient(0deg, color-mix(in srgb, var(--bg) 95%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 48%, transparent 72%); }
+  .hero-foot .hero-lens-xy { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-hv { opacity: 1 !important; animation: none !important; transform: none !important; clip-path: none !important; }
+  .hero * { transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,44 @@
+/* ── Selected work (#work) — ported from concept-2 "work" + hover peek ── */
+.wk-cases { list-style: none; border-top: 1px solid var(--line); }
+.wk-case {
+  display: grid; grid-template-columns: 56px minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.3fr) 24px; gap: 20px;
+  align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  transition: opacity 0.5s var(--ease), padding 0.6s var(--ease);
+}
+.wk-cases:hover .wk-case:not(:hover) { opacity: 0.45; }
+.wk-case:hover { padding-left: 10px; }
+.wk-n { font: 500 12px var(--mono); color: var(--dim); }
+.wk-name { font-size: clamp(20px, 2.3vw, 30px); letter-spacing: -0.035em; line-height: 1.15; }
+.wk-sec { font: 13px var(--mono); color: var(--fog); }
+.wk-built { color: var(--fog); font-size: 15px; }
+.wk-arr { color: var(--dim); transition: transform 0.5s var(--ease), color 0.4s; }
+.wk-case:hover .wk-arr, .wk-case:focus-visible .wk-arr { color: var(--lime-text); transform: translateX(4px); }
+@media (max-width: 799px) {
+  .wk-case { grid-template-columns: 36px 1fr 20px; gap: 4px 12px; padding: 22px 0; }
+  .wk-sec, .wk-built { grid-column: 2; }
+  .wk-arr { grid-column: 3; grid-row: 1; }
+}
+
+/* floating preview that follows the pointer (fine pointers only) */
+.wk-peek {
+  position: fixed; left: 0; top: 0; z-index: 40; width: 320px; height: 200px; pointer-events: none;
+  --wk-bg: var(--bg2); --wk-shadow: rgba(0, 0, 0, 0.9);
+}
+:root[data-theme="light"] .wk-peek { --wk-shadow: var(--shadow); }
+.wk-peek-in {
+  position: absolute; inset: 0; border: 1px solid var(--line2); border-radius: 12px; background: var(--wk-bg); overflow: hidden;
+  opacity: 0; transform: scale(0.94); transition: opacity 0.45s var(--ease), transform 0.6s var(--ease);
+  box-shadow: 0 40px 80px -30px var(--wk-shadow);
+}
+.wk-peek.show .wk-peek-in { opacity: 1; transform: none; }
+@media (hover: none), (pointer: coarse) { .wk-peek { display: none; } }
+
+.wk-art { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s var(--ease); }
+.wk-art.on { opacity: 1; }
+.wk-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.wk-art-cap { position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 6px; font: 10.5px var(--mono); color: #fff; background: rgba(10, 11, 13, 0.72); letter-spacing: 0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-case, .wk-arr, .wk-peek-in, .wk-art { transition: none; }
+  .wk-case:hover { padding-left: 0; }
+}
