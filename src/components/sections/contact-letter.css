@@ -84,3 +84,9 @@
 @media (prefers-reduced-motion: reduce) {
   .cl-stamp, .cl-chip, .cl-body input { transition: none; }
 }
+.cl-wa { margin-top: 12px; }
+
+@media (max-width: 599px) {
+  .cl-body input { padding-top: 7px; padding-bottom: 4px; }
+  .cl-letter { padding-bottom: 84px; } /* keeps "Send letter" clear of the chat bubble */
+}

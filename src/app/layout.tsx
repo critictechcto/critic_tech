@@ -16,8 +16,10 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
-  description: site.description,
-  openGraph: { title: `${site.name} — ${site.tagline}`, description: site.description, url: site.url, siteName: site.name, type: "website" },
+  description: site.metaDescription,
+  alternates: { canonical: "/" },
+  openGraph: { title: `${site.name} — ${site.tagline}`, description: site.metaDescription, url: "/", siteName: site.name, type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image", title: `${site.name} — ${site.tagline}`, description: site.metaDescription },
 };
 
 // Runs before first paint: js flag + boot-scan intro on every load of the HOMEPAGE (?nointro skips it; reduced motion gets
@@ -26,8 +28,22 @@ const INTRO_PREPAINT = `(function(){var h=document.documentElement;h.classList.a
 
 // Theme before first paint: the visitor's choice (light / dark / system, saved in localStorage "ct-theme";
 // default system) resolves to html[data-theme=light|dark]. System mode follows the OS setting live.
+// The browser toolbar colour (meta theme-color) follows the chosen theme too.
 // window.__ctSetTheme(pref) is used by <ThemeSwitch/>; a "ct:theme" event tells canvases to repaint.
-const THEME_PREPAINT = `(function(){var h=document.documentElement,m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)');function pref(){try{var p=localStorage.getItem('ct-theme');return p==='light'||p==='dark'?p:'system'}catch(e){return'system'}}function apply(p){var t=p==='system'?(m&&m.matches?'light':'dark'):p;h.dataset.theme=t;h.dataset.themePref=p;try{dispatchEvent(new CustomEvent('ct:theme',{detail:{theme:t,pref:p}}))}catch(e){}}apply(pref());if(m){var f=function(){if(pref()==='system')apply('system')};m.addEventListener?m.addEventListener('change',f):m.addListener(f)}window.__ctSetTheme=function(p){try{p==='system'?localStorage.removeItem('ct-theme'):localStorage.setItem('ct-theme',p)}catch(e){}apply(p)}})();`;
+const THEME_PREPAINT = `(function(){var h=document.documentElement,m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)');function pref(){try{var p=localStorage.getItem('ct-theme');return p==='light'||p==='dark'?p:'system'}catch(e){return'system'}}function tc(t){var c=t==='light'?'#F5F5F1':'#0A0B0D';document.querySelectorAll('meta[name=theme-color]').forEach(function(x){x.removeAttribute('media');x.content=c})}function apply(p){var t=p==='system'?(m&&m.matches?'light':'dark'):p;h.dataset.theme=t;tc(t);h.dataset.themePref=p;try{dispatchEvent(new CustomEvent('ct:theme',{detail:{theme:t,pref:p}}))}catch(e){}}apply(pref());document.addEventListener('DOMContentLoaded',function(){tc(h.dataset.theme)});if(m){var f=function(){if(pref()==='system')apply('system')};m.addEventListener?m.addEventListener('change',f):m.addListener(f)}window.__ctSetTheme=function(p){try{p==='system'?localStorage.removeItem('ct-theme'):localStorage.setItem('ct-theme',p)}catch(e){}apply(p)}})();`;
+
+// Company details for search engines (schema.org), from site.ts.
+const ORG_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: `${site.url}/apple-icon.png`,
+  email: site.email,
+  telephone: site.whatsapp.display.replace(/\s/g, ""),
+  address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+});
 
 export const viewport: Viewport = {
   themeColor: [
@@ -48,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <ChatBubble />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_LD }} />
       </body>
     </html>
   );

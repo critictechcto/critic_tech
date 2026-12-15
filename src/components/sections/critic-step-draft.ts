@@ -31,7 +31,7 @@ const MAIN_DEL: Record<BriefType, string> = {
 };
 const MAIN_INS: Record<BriefType, Record<BriefIndustry, string>> = {
   website: {
-    resort: "a 6–8 page site with cottages, rates and direct booking, built to load fast on hill-station mobile data",
+    resort: "a 6–8 page site with cottages, rates and direct booking, built to load fast on patchy mobile data",
     maker: "a catalogue with specs and downloadable PDFs dealers use",
     shop: "a site with your ranges, prices, timings and directions on the first screen",
     travel: "package pages with prices, inclusions and a day-by-day itinerary",
@@ -128,7 +128,7 @@ const GOAL_INS: Record<BriefGoal, Record<BriefIndustry, string>> = {
 
 // 4 — a line the critic keeps as written (per type)
 const KEEP: Record<BriefType, string> = {
-  website: "Every page tested on a mid-range Android phone over a slow connection before launch.",
+  website: "Every page tested on a budget Android phone over a slow connection before launch.",
   store: "Test orders with real payments, a refund and a cancelled delivery before launch.",
   app: "A clickable prototype on your phone in the first two weeks, before any build.",
   ai: "A trial run on a sample of your real messages before it answers a single customer.",

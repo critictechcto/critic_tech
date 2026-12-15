@@ -1,13 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { work } from "@/content/site";
 import { caseStudies } from "@/content/pages";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Live websites critic tech has built for businesses in Tamil Nadu and beyond — a villa stay, travel operators, an IT hardware supplier and a solar dealer.",
-};
+export const metadata: Metadata = pageMeta({ title: "Work", description: "Live websites critic tech has built for businesses in Tamil Nadu and beyond — a villa stay, travel operators, an IT hardware supplier and a solar dealer.", path: "/work/" });
 
 export default function WorkPage() {
   return (

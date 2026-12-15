@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHead } from "@/components/layout/PageShell";
 import { posts } from "@/content/pages";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Notes from critic tech on building websites, stores, apps and AI tools that hold up.",
-};
+export const metadata: Metadata = pageMeta({ title: "Blog", description: "Notes from critic tech on building websites, stores, apps and AI tools that hold up.", path: "/blog/" });
 
 const fmtDate = (d: string) =>
   new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

@@ -87,3 +87,14 @@ a.pg-card:hover { border-color: var(--line3); transform: translateY(-2px); }
   .cs-bar span { font-size: 11px; transform: none; }
   .cs-bar i { display: none; }
 }
+
+/* legal pages: section headings + lists */
+.pg-article h2 { margin: 44px 0 12px; font-size: 22px; letter-spacing: -0.02em; font-weight: 500; }
+.pg-article h2:first-child { margin-top: 0; }
+.pg-article ul { margin: 14px 0 0 1.1em; color: color-mix(in srgb, var(--text) 82%, var(--bg)); font-size: 17px; line-height: 1.7; }
+.pg-article li + li { margin-top: 6px; }
+.pg-article .pg-upd { color: var(--dim); font: 13px var(--mono); }
+
+@media (min-width: 900px) { .pg-steps.pg-steps-3 { grid-template-columns: repeat(3, 1fr); } }
+.pg-lede a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--lime-text); }
+@media (max-width: 899px) { .pg-two { gap: 12px; } }

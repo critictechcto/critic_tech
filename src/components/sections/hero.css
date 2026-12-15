@@ -52,3 +52,5 @@
   .hero-hv { opacity: 1 !important; animation: none !important; transform: none !important; clip-path: none !important; }
   .hero * { transition-duration: 0.01ms !important; }
 }
+
+@media (max-width: 639px) { .hero-xr-in [data-x]::after { max-width: calc(100vw - 48px); overflow: hidden; text-overflow: ellipsis; } }

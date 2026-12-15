@@ -148,9 +148,9 @@ export function CriticStep() {
         <div className="sec-head">
           <div>
             <p className="eyebrow live">
-              <span className="num">02</span> — The critic step
+              <span className="num">01</span> — The critic step
             </p>
-            <h2 className="h2" id="cs-h">
+            <h2 className="h2" id="cs-h" tabIndex={-1}>
               Your brief, <em>reviewed</em> before you send it.
             </h2>
           </div>

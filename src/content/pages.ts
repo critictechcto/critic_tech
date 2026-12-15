@@ -97,7 +97,7 @@ export const serviceDetails: Record<
 export const productDetails = {
   upchatz: {
     slug: "upchatz",
-    long: "UpChatz gives Indian businesses an official, ban-safe way to message customers and sell on WhatsApp — no QR-code workarounds, no banned numbers. Connect your own number, share one inbox with your team, and go from sign-up to first message in one afternoon.",
+    long: "UpChatz lets Indian businesses message customers and sell on WhatsApp through the official WhatsApp Business API — not the QR-code workarounds that get numbers banned. Connect your own number and share one inbox with your team.",
     features: [
       "Connect your own number through Meta's Embedded Signup",
       "Shared team inbox with roles",
@@ -108,9 +108,9 @@ export const productDetails = {
       "Reports on what was sent, read and bought",
     ],
     pricing: [
-      { plan: "Marketer", price: "₹999", note: "1 number · 3 team members" },
-      { plan: "Seller", price: "₹1,499", note: "1 number · 3 team members" },
-      { plan: "Complete", price: "₹1,999", note: "2 numbers · 5 team members" },
+      { plan: "Marketer", price: "₹999", note: "Campaigns and automations · 1 number · 3 team members" },
+      { plan: "Seller", price: "₹1,499", note: "Store in chat and chatbot flows · 1 number · 3 team members" },
+      { plan: "Complete", price: "₹1,999", note: "Everything · 2 numbers · 5 team members" },
     ],
     pricingNote: "Launch pricing per month, 14-day free trial, unlimited contacts. Meta's message fees are passed on at cost. Subject to change before launch.",
     link: "https://upchatz.com",
@@ -206,7 +206,7 @@ export const jobs = [
   {
     slug: "seo-ads-specialist",
     title: "SEO & ads specialist",
-    type: "Full-time · Hybrid",
+    type: "Full-time · Hybrid, Tamil Nadu",
     summary: "Run search and ad campaigns like experiments, and write monthly reports a busy owner can read in five minutes.",
     you: ["Hands-on with Search Console, GA4 and Google Ads", "Clear writer", "Honest about what isn't working"],
   },
@@ -216,7 +216,7 @@ export const posts = [
   {
     slug: "why-we-test-on-a-budget-phone",
     title: "Why we test every site on a budget phone",
-    date: "2026-11-20",
+    date: "2026-12-14",
     tag: "Process",
     excerpt: "Most of your visitors are not on a new laptop. Here is how a cheap Android phone changes the way we design and build.",
     body: [
@@ -228,25 +228,25 @@ export const posts = [
   {
     slug: "gst-invoices-online-store",
     title: "GST invoices for an online store: what to get right",
-    date: "2026-10-08",
+    date: "2026-12-14",
     tag: "E-commerce",
     excerpt: "Invoice numbering, CGST/SGST vs IGST and returns — the details that matter when your store starts taking real orders.",
     body: [
       "An online store is not finished when the checkout works. Every order needs a correct GST invoice, and mistakes are tedious to fix later.",
       "The common traps: invoice numbers that aren't sequential, applying CGST and SGST to an inter-state order that needs IGST, and returns that never produce a credit note.",
-      "We set these rules up before launch and ask your accountant to review sample invoices. It takes an afternoon and saves months of corrections. (This is general information, not tax advice.)",
+      "Set these rules up before launch and have your accountant review a few sample invoices. It is a small job now and a long one later. (This is general information, not tax advice.)",
     ],
   },
   {
     slug: "when-not-to-build-an-app",
     title: "When not to build an app",
-    date: "2026-09-02",
+    date: "2026-12-14",
     tag: "Opinion",
     excerpt: "An app is expensive to build and to keep alive. Sometimes a fast mobile website is the better answer.",
     body: [
-      "We are often asked for an app when the real need is a website that works well on a phone.",
+      "An app is often requested when the real need is a website that works well on a phone.",
       "An app makes sense when people use it often, need it offline, or rely on notifications. If customers visit once or twice, a fast mobile site is cheaper, easier to find and simpler to update.",
-      "Saying this sometimes loses us a bigger project. We would rather recommend the thing that works.",
+      "We would rather recommend the thing that works, even when it is the smaller project.",
     ],
   },
 ];

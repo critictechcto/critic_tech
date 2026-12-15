@@ -5,6 +5,8 @@ export const site = {
   tagline: "Software that survives scrutiny.",
   description:
     "critic tech builds custom AI, automation and software around each business's own problems — plus a few products of our own. Nothing ships until it has been reviewed, screen by screen and line by line.",
+  /* search/share snippet (≤ 160 characters) */
+  metaDescription: "critic tech builds custom AI, automation and software around your own problems — and reviews every screen and line before it ships.",
   location: "Tamil Nadu, India",
   email: "hello@critictech.com",
   whatsapp: { display: "+91 94440 20862", href: "https://wa.me/919444020862" },
@@ -37,7 +39,7 @@ export const services: {
     key: "ai",
     title: "Custom AI & automation",
     summary: "Built around your own problem: paperwork read for you, your tools joined up, customers answered.",
-    caps: ["Document AI: forms, invoices and reports read into clean records", "Workflow automation across email, Sheets, your CRM, billing and Tally", "Assistants and agents on your website, app or WhatsApp, trained on your own information", "A person approves what matters; every step is logged"],
+    caps: ["Document AI: forms, invoices and reports read into clean records", "Workflow automation across email, Sheets, your CRM, billing and Tally", "Assistants and agents on your website, app or WhatsApp, that answer from your own information", "A person approves what matters; every step is logged"],
     stack: "Claude · OpenAI · Python · n8n",
   },
   {
@@ -87,7 +89,7 @@ export const products = [
     tone: "pilot",
     for: "WhatsApp messaging for Indian businesses, done properly.",
     desc: "The official WhatsApp Business API with a shared team inbox, campaigns, automations and a store inside the chat — with 0% markup on Meta's message fees.",
-    cta: "Get early access",
+    cta: "Tell me when it launches",
     href: "#contact",
   },
   {
@@ -115,6 +117,9 @@ export const work: { key: WorkKey; name: string; sector: string; place?: string;
   { key: "salice-exim", name: "Salice Exim", sector: "Solar & water heating", place: "Chennai", built: "Products, schemes & quotes", url: "https://saliceexim.com", host: "saliceexim.com" },
   { key: "advent-tours", name: "Advent Tours", sector: "Travel", built: "Curated trips website", url: "https://adventtours.co.in", host: "adventtours.co.in" },
 ];
+
+/* Company catalogue (Canva export, 7 pages) — public/critic-tech-catalogue.pdf */
+export const catalogue = { href: "/critic-tech-catalogue.pdf", label: "Company catalogue", meta: "PDF · 7 pages · 23 MB" };
 
 export const footerLinks = {
   work: [

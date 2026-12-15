@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { products } from "@/content/site";
@@ -13,7 +14,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const p = find((await params).slug);
-  return p ? { title: p.name, description: `${p.for} ${p.desc}` } : {};
+  return p ? pageMeta({ title: p.name, description: p.for, path: `/products/${(await params).slug}/` }) : {};
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -71,7 +72,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             ) : (
               <div className="pg-prose">
                 <p>Pricing will be announced at launch. Leave your details and we&apos;ll tell you first.</p>
-                <p className="pg-note">Placeholder — {p.name} details to be confirmed by the team before launch.</p>
               </div>
             )}
           </div>

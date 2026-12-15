@@ -40,7 +40,11 @@ export function BootIntro() {
     const root = document.documentElement;
     const w = window as Window & { __ctIntroFS?: number };
 
-    if (!el || !root.classList.contains("intro-on")) {
+    // Hydrated late (slow network): the CSS failsafe has already shown the intro for ~3.6 s and is fading it out.
+    // Don't bring it back for a second full run; hand off straight to the page.
+    const late = performance.now() > 3300;
+    if (!el || !root.classList.contains("intro-on") || late) {
+      if (late) clearTimeout(w.__ctIntroFS);
       root.classList.remove("intro-on", "intro-lock", "intro-still");
       setGone(true);
       handoff();

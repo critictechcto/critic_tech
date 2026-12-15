@@ -20,7 +20,7 @@ type Ind = {
   items: [string, string][]; q: string; a: string;
 };
 const IND: Record<BriefIndustry, Ind> = {
-  resort: { name: "SUNRISE BAY", domain: "sunrisebay.in", bg: "#F4EBDD", fg: "#0F3D3A", acc: "#C85A24", h: "Wake up where the hills meet the sea.", sub: "Twelve private villas, one quiet beach.", items: [["Sea villa", "₹9,800 / night"], ["Garden room", "₹6,400 / night"], ["Hill suite", "₹12,500 / night"]], q: "Is breakfast included if we check in early?", a: "Yes — breakfast runs from 7 am, and early check-in from 10 am is free on weekdays. Shall I hold Friday for you?" },
+  resort: { name: "SUNRISE BAY", domain: "sunrisebay.in", bg: "#F4EBDD", fg: "#0F3D3A", acc: "#C85A24", h: "Wake up where the sand meets the sea.", sub: "Twelve private villas, one quiet beach.", items: [["Sea villa", "₹9,800 / night"], ["Garden room", "₹6,400 / night"], ["Sea-view suite", "₹12,500 / night"]], q: "Is breakfast included if we check in early?", a: "Yes — breakfast runs from 7 am, and early check-in from 10 am is free on weekdays. Shall I hold Friday for you?" },
   maker: { name: "NORTHLINE HEATERS", domain: "northline.in", bg: "#EEF1F4", fg: "#0E2236", acc: "#D42E27", h: "Hot water in three minutes. Every morning.", sub: "Storage and instant heaters, made in Tamil Nadu.", items: [["25 L storage", "₹9,200"], ["15 L storage", "₹7,450"], ["3 L instant", "₹3,990"]], q: "Which heater suits a family of four?", a: "The 25 L storage model — enough for four back-to-back showers. Want the nearest dealer?" },
   shop: { name: "BYTE BAZAAR", domain: "bytebazaar.in", bg: "#111318", fg: "#F2F2F2", acc: "#1E9E5A", h: "Build the PC you actually need.", sub: "Parts, pre-built rigs, same-day dispatch.", items: [["Graphics card 16 GB", "₹54,999"], ["32 GB DDR5 kit", "₹8,499"], ["1 TB NVMe SSD", "₹6,299"]], q: "Will this RAM work with my B650 board?", a: "Yes — it is on the B650 compatibility list. Add it and I will check your CPU too." },
   travel: { name: "WANDER SOUTH", domain: "wandersouth.in", bg: "#FFF7EC", fg: "#2B1B0E", acc: "#0B7A6B", h: "Kerala backwaters in five unhurried days.", sub: "Small groups, local guides, no tourist traps.", items: [["Backwater escape", "₹18,900"], ["Hill tea trail", "₹14,500"], ["Temple circuit", "₹11,200"]], q: "Can you plan this for two adults in March?", a: "Of course — March is lovely there. I have held three dates for you. Want the itinerary by email?" },
@@ -38,7 +38,7 @@ const GOAL: Record<BriefGoal, Goal> = {
 const TYPE_NOTE: Record<BriefType, string> = { website: "", store: "", app: "7 taps to do anything. make it 2.", ai: "bot never answers the real question." };
 
 const USE_CASES: { label: string; tag: string; brief: Brief }[] = [
-  { label: "Hill resort", tag: "bookings", brief: { type: "website", industry: "resort", goal: "bookings" } },
+  { label: "Beach resort", tag: "bookings", brief: { type: "website", industry: "resort", goal: "bookings" } },
   { label: "Manufacturer", tag: "dealer enquiries", brief: { type: "website", industry: "maker", goal: "enquiries" } },
   { label: "PC parts store", tag: "online sales", brief: { type: "store", industry: "shop", goal: "sales" } },
   { label: "Travel agency", tag: "enquiries", brief: { type: "ai", industry: "travel", goal: "enquiries" } },
@@ -337,6 +337,7 @@ export function BriefBuilder() {
   const onReview = () => {
     requestReview();
     scrollTo("critic-step");
+    setTimeout(() => document.getElementById("cs-h")?.focus({ preventScroll: true }), 700);
   };
 
   const onSend = () => {

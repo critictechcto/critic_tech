@@ -1,13 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { services } from "@/content/site";
 import { serviceDetails } from "@/content/pages";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Custom AI & automation, web apps, mobile apps, e-commerce, brand & video, and SEO & ads — one team that reviews all of it.",
-};
+export const metadata: Metadata = pageMeta({ title: "Services", description: "Custom AI & automation, websites & web apps, mobile apps, e-commerce, brand & video, and SEO & ads — one team that reviews all of it.", path: "/services/" });
 
 export default function ServicesPage() {
   return (

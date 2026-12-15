@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { services, work } from "@/content/site";
@@ -15,7 +16,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const w = find((await params).slug);
-  return w ? { title: w.name, description: `${w.built} for ${w.name} — a live website by critic tech.` } : {};
+  return w ? pageMeta({ title: w.name, description: `${w.built} for ${w.name} — a live website by critic tech.`, path: `/work/${w.key}/` }) : {};
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
@@ -29,14 +30,14 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       <PageHead eyebrow={w.place ? `${w.sector} · ${w.place}` : w.sector} title={w.name} lede={c.brief} crumbs={[{ label: "Work", href: "/work/" }]} />
       <section className="pg-sec">
         <div className="wrap">
-          <figure className="cs-shot rv">
+          <figure className="cs-shot">
             <div className="cs-bar" aria-hidden="true">
               <i />
               <i />
               <i />
               <span>{w.host}</span>
             </div>
-            <Image src={`/work/${w.key}.webp`} alt={`The home page of ${w.name}'s website`} width={1280} height={800} sizes="(min-width: 1240px) 1160px, 94vw" priority />
+            <Image src={`/work/${w.key}.webp`} alt={`Screenshot of the ${w.host} home page`} width={1280} height={800} sizes="(min-width: 1240px) 1160px, 94vw" priority />
           </figure>
           <p className="cs-visit rv">
             <a className="btn btn-s" href={w.url} target="_blank" rel="noopener">

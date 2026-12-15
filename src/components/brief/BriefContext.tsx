@@ -11,7 +11,7 @@ export type BriefGoal = "bookings" | "enquiries" | "sales" | "time";
 
 export const BRIEF_LABELS = {
   type: { website: "a website", store: "an online store", app: "a mobile app", ai: "an AI assistant" },
-  industry: { resort: "a hill resort", maker: "a manufacturer", shop: "a retail shop", travel: "a travel agency", clinic: "a clinic" },
+  industry: { resort: "a beach resort", maker: "a manufacturer", shop: "a retail shop", travel: "a travel agency", clinic: "a clinic" },
   goal: { bookings: "gets more bookings", enquiries: "brings in enquiries", sales: "sells more online", time: "saves staff time" },
 } as const;
 
@@ -25,7 +25,7 @@ type Ctx = {
   /** increments each time the visitor presses "Review this brief" — CriticStep replays on change */
   reviewTick: number;
   requestReview: () => void;
-  /** one-line human sentence, e.g. "We build a website for a hill resort that gets more bookings." */
+  /** one-line human sentence, e.g. "We build a website for a beach resort that gets more bookings." */
   sentence: string;
 };
 

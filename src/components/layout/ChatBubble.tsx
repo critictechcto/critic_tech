@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { chatbot } from "@/content/site";
 
-const SDK = "https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js";
+const SDK = "https://cdn.jsdelivr.net/npm/@typebot.io/js@0.10.11/dist/web.js";
 
 /* Loads our Typebot chat bubble after the page has settled: never during the intro on the home page,
    and only once per visit (the layout persists across client-side navigation).

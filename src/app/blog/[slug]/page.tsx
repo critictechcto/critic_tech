@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { posts } from "@/content/pages";
@@ -14,7 +15,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const p = find((await params).slug);
-  return p ? { title: p.title, description: p.excerpt, openGraph: { type: "article", title: p.title, description: p.excerpt } } : {};
+  return p ? pageMeta({ title: p.title, description: p.excerpt, path: `/blog/${p.slug}/`, type: "article" }) : {};
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {

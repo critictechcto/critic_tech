@@ -189,10 +189,15 @@ export function CriticNoun() {
     apply();
   };
   const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!d) return;
+    const n = EXAMPLES.length;
+    const i =
+      e.key === "ArrowRight" ? (exI + 1) % n
+      : e.key === "ArrowLeft" ? (exI - 1 + n) % n
+      : e.key === "Home" ? 0
+      : e.key === "End" ? n - 1
+      : -1;
+    if (i < 0) return;
     e.preventDefault();
-    const i = (exI + d + EXAMPLES.length) % EXAMPLES.length;
     pick(i);
     (
       e.currentTarget.querySelectorAll("button")[i] as
@@ -236,7 +241,7 @@ export function CriticNoun() {
         <div className="cn-stage">
           <div className="wrap cn-wrap">
             <p className="eyebrow live cn-eyebrow">
-              <span className="num">00</span> About · a review, live
+              <span className="num">00</span> — A review, live
             </p>
             <div className="cn-grid">
               <div className="cn-intro">
@@ -267,8 +272,9 @@ export function CriticNoun() {
                       key={x.key}
                       type="button"
                       role="tab"
+                      id={`cn-tab-${i}`}
                       aria-selected={i === exI}
-                      aria-controls="cn-notes"
+                      aria-controls="cn-panel"
                       tabIndex={i === exI ? 0 : -1}
                       onClick={() => pick(i)}
                     >
@@ -554,7 +560,7 @@ export function CriticNoun() {
                 )}
               </figure>
 
-              <div className="cn-list">
+              <div className="cn-list" id="cn-panel" role="tabpanel" aria-labelledby={`cn-tab-${exI}`}>
                 <ol
                   className="cn-notes"
                   id="cn-notes"

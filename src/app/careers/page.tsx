@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { jobs } from "@/content/pages";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: "Join critic tech — a team where everything is reviewed, including your work and ours.",
-};
+export const metadata: Metadata = pageMeta({ title: "Careers", description: "Join critic tech — a team where everything is reviewed, including your work and ours.", path: "/careers/" });
 
 export default function CareersPage() {
   return (
@@ -40,7 +38,6 @@ export default function CareersPage() {
               </details>
             ))}
           </div>
-          <p className="pg-note rv">Placeholder roles — confirm open positions before launch.</p>
         </div>
       </section>
       <CtaBand title={<>Don&apos;t see your role? <em>Write to us anyway.</em></>} href={`mailto:${site.email}?subject=Careers`} label="Email us" />

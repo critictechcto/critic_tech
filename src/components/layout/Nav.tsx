@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav } from "@/content/site";
 import { Mark } from "./Mark";
 import { ThemeSwitch } from "./ThemeSwitch";
@@ -12,6 +12,7 @@ export function Nav({ home = true }: { home?: boolean }) {
   const cta = home ? "#contact" : "/contact/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const on = () => setScrolled(scrollY > 12);
@@ -22,9 +23,22 @@ export function Nav({ home = true }: { home?: boolean }) {
 
   useEffect(() => {
     if (!open) return;
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const inPanel = document.getElementById("mobile-menu")?.contains(document.activeElement);
+      setOpen(false);
+      if (inPanel) menuBtn.current?.focus();
+    };
+    // keyboard focus leaving the header (Tab past the last item) closes the menu, so focus never hides behind it
+    const away = (e: FocusEvent) => {
+      if (e.target instanceof Node && !document.getElementById("nav")?.contains(e.target)) setOpen(false);
+    };
     addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
+    document.addEventListener("focusin", away);
+    return () => {
+      removeEventListener("keydown", esc);
+      document.removeEventListener("focusin", away);
+    };
   }, [open]);
 
   const close = () => setOpen(false);
@@ -50,6 +64,7 @@ export function Nav({ home = true }: { home?: boolean }) {
           Start a project
         </Link>
         <button
+          ref={menuBtn}
           className="menu-btn"
           type="button"
           aria-expanded={open}

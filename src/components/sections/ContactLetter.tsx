@@ -25,9 +25,15 @@ type Field = "name" | "contact";
 type Errors = Partial<Record<Field, string>>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Web3Forms access key (public by design; set NEXT_PUBLIC_WEB3FORMS_KEY at build time). Without it the form
+// says so and offers the same letter on WhatsApp, so a lead is never silently lost.
+const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+const FORM_URL = "https://api.web3forms.com/submit";
+
 const isPhone = (v: string) => /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, "").length >= 7;
 
-export function ContactLetter() {
+export function ContactLetter({ heading = "h2" }: { heading?: "h1" | "h2" }) {
+  const Heading = heading;
   const { brief, touched, sentence } = useBrief();
 
   const [name, setName] = useState("");
@@ -39,11 +45,14 @@ export function ContactLetter() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [fallback, setFallback] = useState(""); // prefilled WhatsApp link, shown when sending fails
   const [fromBrief, setFromBrief] = useState(false);
 
   const msgDirty = useRef(false); // the visitor typed their own message — never overwrite it
   const autoChip = useRef<ChipKey | null>(null); // chip we pre-selected from the brief (until the visitor toggles it)
   const nameRef = useRef<HTMLInputElement>(null);
+  const botRef = useRef<HTMLInputElement>(null); // Web3Forms bot trap: people never see or tick it
   const contactRef = useRef<HTMLInputElement>(null);
 
   // Pre-fill from the brief builder.
@@ -76,27 +85,75 @@ export function ContactLetter() {
     return e;
   };
 
-  const onSubmit = (ev: FormEvent<HTMLFormElement>) => {
+  const letterText = () =>
+    [
+      `Name: ${name.trim()}`,
+      company.trim() && `Company: ${company.trim()}`,
+      chips.length > 0 && `Needs: ${chips.map((k) => CHIPS.find((c) => c.key === k)?.label).join(", ")}`,
+      when.trim() && `When: ${when.trim()}`,
+      `Contact: ${contact.trim()}`,
+      message.trim() && `\n${message.trim()}`,
+    ].filter(Boolean).join("\n");
+
+  const onSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
+    if (sending) return;
     const e = validate();
     setErrors(e);
     if (e.name || e.contact) {
       setSent(false);
       const n = (e.name ? 1 : 0) + (e.contact ? 1 : 0);
-      setStatus(n === 2 ? "Almost — two blanks still need filling." : "Almost — one blank still needs filling.");
+      const blank = (e.name ? 1 : 0) + (e.contact && !contact.trim() ? 1 : 0);
+      setStatus(blank === n ? (n === 2 ? "Almost — two blanks still need filling." : "Almost — one blank still needs filling.") : "Almost — check the highlighted detail.");
       (e.name ? nameRef : contactRef).current?.focus();
       return;
     }
-    // TODO(phase 2): send the letter to the real form endpoint (Web3Forms):
-    //   POST https://api.web3forms.com/submit  { access_key, name, company, need: chips, when, contact, message, brief }
-    //   Show the stamp + status only after a 2xx; on failure show an error with the WhatsApp/email fallback.
-    // Design build: no network call is made here.
-    setSent(true);
-    setStatus("Brief received — we'll reply soon.");
+    const wa = `${site.whatsapp.href}?text=${encodeURIComponent("Hi critic tech,\n\n" + letterText())}`;
+    const fail = (why: string) => {
+      setSent(false);
+      setFallback(wa);
+      setStatus(`${why} Send the same letter on WhatsApp, or email ${site.email}.`);
+    };
+    if (botRef.current?.checked) { setSent(true); setStatus("Brief received — we'll reply soon."); return; }
+    if (!FORM_KEY) return fail("The form can't send right now.");
+    setSending(true);
+    setFallback("");
+    setStatus("Sending…");
+    try {
+      const res = await fetch(FORM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: FORM_KEY,
+          subject: `New brief from ${name.trim()}${company.trim() ? ` (${company.trim()})` : ""}`,
+          from_name: "critictech.com",
+          name: name.trim(),
+          company: company.trim(),
+          needs: chips.join(", "),
+          when: when.trim(),
+          contact: contact.trim(),
+          ...(EMAIL.test(contact.trim()) ? { email: contact.trim() } : {}),
+          message: message.trim(),
+          botcheck: false,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || data.success === false) throw new Error(String(res.status));
+      setSent(true);
+      setStatus("Brief received — we'll reply soon.");
+    } catch {
+      fail("That didn't go through.");
+    } finally {
+      setSending(false);
+    }
   };
 
   // clear a field's error as soon as it is fixed
-  const fix = (f: Field) => errors[f] && setErrors((cur) => ({ ...cur, [f]: undefined }));
+  const fix = (f: Field) => {
+    if (!errors[f]) return;
+    setErrors((cur) => ({ ...cur, [f]: undefined }));
+    setStatus("");
+  };
 
   const errAttrs = (f: Field) =>
     errors[f] ? { "aria-invalid": true as const, "aria-describedby": `cl-err-${f}` } : {};
@@ -106,9 +163,9 @@ export function ContactLetter() {
       <div className="wrap cl-grid">
         <div className="cl-side">
           <p className="eyebrow live rv">Start a project</p>
-          <h2 className="h2 rv" id="cl-h" style={{ "--d": ".06s" } as CSSProperties}>
+          <Heading className="h2 rv" id="cl-h" style={{ "--d": ".06s" } as CSSProperties}>
             Tell us what you&rsquo;re building. We&rsquo;ll tell you what we&rsquo;d <em>change</em>.
-          </h2>
+          </Heading>
           <p className="lede rv" style={{ "--d": ".12s" } as CSSProperties}>
             Fill in the blanks — a few lines is enough. You&rsquo;ll hear back from a person, not a sales sequence.
           </p>
@@ -119,8 +176,10 @@ export function ContactLetter() {
           </ul>
         </div>
 
-        <form className={`cl-letter rv${sent ? " is-sent" : ""}`} noValidate onSubmit={onSubmit} style={{ "--d": ".1s" } as CSSProperties} aria-labelledby="cl-form-h">
+        <form className={`cl-letter rv${sent ? " is-sent" : ""}`} method="post" action={FORM_URL} noValidate onSubmit={onSubmit} style={{ "--d": ".1s" } as CSSProperties} aria-labelledby="cl-form-h">
           <h3 className="sr" id="cl-form-h">Write to <span>critic tech</span></h3>
+          {FORM_KEY && <input type="hidden" name="access_key" value={FORM_KEY} />}
+          <input ref={botRef} type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" style={{ display: "none" }} />
           <div className="cl-stamp" aria-hidden="true">Received</div>
 
           <div className="cl-body">
@@ -193,11 +252,16 @@ export function ContactLetter() {
 
           <div className="cl-sign">
             <span className="cl-yours">Yours, <em>{name.trim() || "—"}</em></span>
-            <button className="btn btn-p" type="submit">
-              Send letter <span className="ar" aria-hidden="true">→</span>
+            <button className="btn btn-p" type="submit" disabled={sending} aria-busy={sending}>
+              {sending ? "Sending" : "Send letter"} <span className="ar" aria-hidden="true">→</span>
             </button>
           </div>
           <p className={`cl-status${sent ? " ok" : ""}`} role="status">{status}</p>
+          {fallback && !sent && (
+            <a className="btn btn-s cl-wa" href={fallback} target="_blank" rel="noopener">
+              Send it on WhatsApp <span className="ar" aria-hidden="true">↗</span>
+            </a>
+          )}
         </form>
       </div>
     </section>

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
-import { site } from "@/content/site";
+import { catalogue, site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Why we're called critic tech: every project passes three reviews before it reaches you.",
-};
+export const metadata: Metadata = pageMeta({ title: "About", description: "Why we're called critic tech: every project passes three reviews before it reaches you.", path: "/about/" });
 
 const passes = [
   { n: "Pass 01", t: "Design review", d: "Real content, real devices, real edge cases — before a line of production code." },
@@ -33,7 +31,7 @@ export default function AboutPage() {
       <section className="pg-sec">
         <div className="wrap">
           <h2 className="pg-h2 rv">Three reviews, <em>every</em> project</h2>
-          <ol className="pg-steps rv" style={{ gridTemplateColumns: undefined }}>
+          <ol className="pg-steps pg-steps-3 rv">
             {passes.map((p) => (
               <li key={p.n}>
                 <b>{p.n}</b>
@@ -48,8 +46,21 @@ export default function AboutPage() {
         <div className="wrap pg-two">
           <h2 className="pg-h2 rv">The <em>team</em></h2>
           <div className="pg-prose rv">
-            <p>Designers, engineers, an AI and automation lead, a video and motion team, and growth specialists — one team, so nothing gets lost between agencies.</p>
-            <p className="pg-note">Placeholder — team members, photos and roles will be added in phase 2.</p>
+            <p>A small team covering design, engineering, AI and automation, video and growth — one team, so nothing gets lost between agencies.</p>
+          </div>
+        </div>
+      </section>
+      <section className="pg-sec">
+        <div className="wrap pg-two">
+          <h2 className="pg-h2 rv">The <em>catalogue</em></h2>
+          <div className="pg-prose rv">
+            <p>Everything we do and the products we run, in one file to keep or forward to your team.</p>
+            <p className="cs-visit">
+              <a className="btn btn-s" href={catalogue.href} download>
+                Download the {catalogue.label.toLowerCase()} <span aria-hidden="true">↓</span>
+              </a>
+              <span>{catalogue.meta}</span>
+            </p>
           </div>
         </div>
       </section>

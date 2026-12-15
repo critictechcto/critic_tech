@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { products } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description: "UpChatz and internroll.in — software critic tech builds and runs itself.",
-};
+export const metadata: Metadata = pageMeta({ title: "Products", description: "UpChatz and internroll.in — software critic tech builds and runs itself.", path: "/products/" });
 
 export default function ProductsPage() {
   return (
@@ -14,7 +12,7 @@ export default function ProductsPage() {
       <PageHead
         eyebrow="Products"
         title={<>We build for clients. We also build for <em>ourselves</em>.</>}
-        lede="Two products of our own, each born from a problem we kept seeing. Running our own software keeps us honest about yours."
+        lede="Two products of our own. Running our own software keeps us honest about yours."
       />
       <section className="pg-sec" aria-label="All products">
         <div className="wrap pg-grid">

@@ -31,6 +31,9 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          # Web3Forms access key for the contact form (repo Settings → Secrets → Actions → WEB3FORMS_KEY).
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
 
       - uses: actions/upload-pages-artifact@v5
         with:

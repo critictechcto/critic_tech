@@ -60,7 +60,7 @@
 .cn-dots i { width: 9px; height: 9px; border-radius: 50%; background: #d3d1ca; }
 .cn-url { flex: 1; min-width: 0; max-width: 260px; background: #fbfaf7; border-radius: 6px; padding: 4px 10px; color: var(--pg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cn-rev { margin-left: auto; white-space: nowrap; }
-.cn-count { font-weight: 500; color: #c23a2e; padding: 2px 4px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.cn-count { font-weight: 500; color: #ad3226; padding: 2px 4px; border-radius: 3px; font-variant-numeric: tabular-nums; }
 .cn.done .cn-count { color: var(--ink); background: var(--lime); }
 
 .cn-page { --cg: 16px; --pp: clamp(16px, 2vw, 28px); position: relative; padding: var(--pp); }
@@ -85,7 +85,7 @@
 .cn-sw.is-ok .fx { display: block; }
 .cn.ready .is-ok .fx { animation: cnFix 0.55s var(--ease); }
 @keyframes cnFix { from { opacity: 0; transform: translateY(4px); } }
-.cn-sw .bad { color: #6b6f77; }
+.cn-sw .bad { color: #575b63; }
 .cn-sw.is-flag .bad { color: var(--pk); text-decoration: underline wavy #d23a2f 1.5px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
 
 /* example 1: a scanned form (left) read into a record (right) */
@@ -147,3 +147,5 @@
 @media (prefers-reduced-motion: reduce) {
   .cn *, .cn *::before { transition: none !important; animation: none !important; }
 }
+
+@media (max-width: 899px) { .cn:not(.done) .cn-end { display: none; } }

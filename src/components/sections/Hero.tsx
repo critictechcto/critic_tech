@@ -189,7 +189,8 @@ export function Hero() {
       }
       c.stroke();
       c.font = `500 10px ${MONO}`; c.textAlign = "left"; c.fillStyle = xa > 0.5 ? P.glyph : P.tag;
-      c.fillText(xa > 0.5 && overTag ? "X-RAY · " + overTag : "X-RAY", lx + R * 0.72 + 10, ly - R * 0.72 - 6);
+      const tag = xa > 0.5 && overTag ? "X-RAY · " + overTag : "X-RAY";
+      c.fillText(tag, Math.max(8, Math.min(lx + R * 0.72 + 10, W - c.measureText(tag).width - 8)), ly - R * 0.72 - 6);
     }
 
     function xray(t: number) {
@@ -222,7 +223,7 @@ export function Hero() {
           L.ty = H * (0.48 + 0.2 * Math.sin(t * 0.00031 + 1));
         } else {
           const f = focal();
-          L.tx = f.x + W * 0.28 * Math.sin(t * 0.00019);
+          L.tx = f.x + W * (W < 640 ? 0.16 : 0.28) * Math.sin(t * 0.00019);
           L.ty = f.y + H * 0.14 * Math.sin(t * 0.00031 + 1);
         }
       }
@@ -273,7 +274,14 @@ export function Hero() {
     const onFocusIn = () => { block = true; };
     const onFocusOut = () => { block = false; };
     let rz = 0;
-    const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(size); };
+    // iOS fires resize while the URL bar collapses; the 100svh hero keeps its size, so skip the canvas rebuild then
+    const onResize = () => {
+      cancelAnimationFrame(rz);
+      rz = requestAnimationFrame(() => {
+        const r = hero!.getBoundingClientRect();
+        if (Math.round(r.width) !== Math.round(W) || Math.round(r.height) !== Math.round(H)) size();
+      });
+    };
     const onVis = () => (doc.hidden ? stop() : inView && start());
     // theme switch: new canvas colours now; the annotations read the body colour once its 0.4 s transition is over
     const onTheme = () => {

@@ -1,6 +1,7 @@
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { HashScroll } from "@/components/ui/HashScroll";
 import { BriefProvider } from "@/components/brief/BriefContext";
 import { BootIntro } from "@/components/sections/BootIntro";
 import { Hero } from "@/components/sections/Hero";
@@ -35,6 +36,7 @@ export default function Home() {
       </BriefProvider>
       <Footer />
       <RevealObserver />
+      <HashScroll />
     </>
   );
 }

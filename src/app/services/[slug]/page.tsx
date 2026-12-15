@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
 import { services, work } from "@/content/site";
@@ -14,7 +15,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const s = find((await params).slug);
-  return s ? { title: s.title, description: s.summary } : {};
+  return s ? pageMeta({ title: s.title, description: s.summary, path: `/services/${(await params).slug}/` }) : {};
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {

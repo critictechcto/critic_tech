@@ -76,7 +76,7 @@
 }
 
 /* ── base ── */
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--text); transition: background-color 0.4s var(--ease), color 0.4s var(--ease); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
 ::selection { background: var(--lime); color: var(--ink); }
@@ -112,10 +112,10 @@ section { position: relative; }
 .btn-s:hover { border-color: var(--line3); background: var(--bg2); }
 .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
 
-/* scroll reveal — <Reveal> adds .in; reduced motion shows everything */
-.rv { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
-.rv.in { opacity: 1; transform: none; }
+/* scroll reveal — <Reveal> adds .in; only hides when JS is running (html.js), reduced motion shows everything */
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rv { opacity: 1; transform: none; transition: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
 }

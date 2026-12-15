@@ -8,9 +8,9 @@ import "./teardown.css";
 const LAYERS = [
   {
     name: "Design",
-    text: "Wireframes and UI with your real content, checked on a ₹8,000 Android phone — not just a big monitor.",
+    text: "Wireframes and UI with your real content, checked on a budget Android phone — not just a big monitor.",
     sr: " Delivered: wireframes with real content, a UI kit with design tokens, tests on a budget Android phone, sign-off before code.",
-    spec: ["Wireframes with your real content", "UI kit and design tokens", "Tested on a ₹8,000 Android phone", "Signed off before any code"],
+    spec: ["Wireframes with your real content", "UI kit and design tokens", "Tested on a budget Android phone", "Signed off before any code"],
   },
   {
     name: "Front-end",
@@ -31,7 +31,7 @@ const LAYERS = [
     spec: ["Hosting and CDN", "Daily backups, restores tested", "Uptime alerts to a person", "Handover docs — no single laptop"],
   },
 ];
-const DONE_LIST = ["Design signed off", "Code reviewed twice", "API documented", "Backups restored once, on purpose"];
+const DONE_LIST = ["Design signed off", "Code reviewed by a second engineer", "API documented", "Backups restored once, on purpose"];
 const IDLE_LIST = ["Hover a layer to see what we deliver there", "Or pick L1–L4 from the list"];
 
 const P0 = 0.17;
@@ -221,13 +221,13 @@ export function Teardown() {
               </div>
 
               <div {...layerProps(0, 3, "td-ly-design")}>
-                <div className="td-ui-top"><i /><i /><i /><span>app.upchatz / orders</span></div>
+                <div className="td-ui-top"><i /><i /><i /><span>sample · orders</span></div>
                 <div className="td-ui-body">
                   <div className="td-ui-side"><b /><b /><b /><b /><b /></div>
                   <div className="td-ui-main">
                     <div className="td-ui-h">Orders <span className="td-ui-btn">New campaign</span></div>
                     <div className="td-ui-cards">
-                      <div><small>Orders this week</small><strong>₹48,200</strong></div>
+                      <div><small>Orders this week</small><strong>₹1,48,200</strong></div>
                       <div><small>Paid via UPI</small><strong>₹1,12,900</strong></div>
                     </div>
                     <div className="td-ui-rows">
