@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
-import { products } from "@/content/site";
+import { visibleProducts } from "@/content/site";
 import "./products.css";
 
 /* ── shared demo plumbing ── */
@@ -275,12 +275,13 @@ export function Products() {
             </h2>
           </div>
           <p className="lede rv">
-            Two products of our own: internroll.in, already live, gives students real online internships; UpChatz, launching
-            soon, is for businesses that sell on WhatsApp. Running our own software keeps us honest about yours.
+            {visibleProducts.length === 1
+              ? "UpChatz, our own product, is launching soon for businesses that sell on WhatsApp. Building our own software keeps us honest about yours."
+              : "Two products of our own: internroll.in, already live, gives students real online internships; UpChatz, launching soon, is for businesses that sell on WhatsApp. Running our own software keeps us honest about yours."}
           </p>
         </div>
-        <div className="pd-grid">
-          {products.map((p, i) => {
+        <div className={visibleProducts.length === 1 ? "pd-grid one" : "pd-grid"}>
+          {visibleProducts.map((p, i) => {
             const { label, View } = DEMO[p.key];
             return (
               <article

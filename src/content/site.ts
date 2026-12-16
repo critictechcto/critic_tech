@@ -91,6 +91,7 @@ export const products = [
     desc: "The official WhatsApp Business API with a shared team inbox, campaigns, automations and a store inside the chat — with 0% markup on Meta's message fees.",
     cta: "Tell me when it launches",
     href: "#contact",
+    hidden: false,
   },
   {
     key: "internroll",
@@ -102,8 +103,12 @@ export const products = [
     desc: "Project-based internships in development, marketing, creative work and AI — 30 days, online and self-paced, with mentor support, an offer letter and a certificate anyone can verify. Free courses too.",
     cta: "Visit internroll.in",
     href: "https://internroll.in",
+    hidden: true, // hidden at user request Dec 2026; set to false to bring back
   },
 ] as const;
+
+/** Products shown on the site (lists, product pages, sitemap). Hidden ones keep their content but are not rendered or routed. */
+export const visibleProducts = products.filter((p) => !p.hidden);
 
 export type WorkKey = "vamsis-woodside" | "rb-travels" | "leadz-and-leadz" | "salice-exim" | "advent-tours";
 

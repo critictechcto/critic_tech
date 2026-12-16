@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { PageShell, PageHead, CtaBand } from "@/components/layout/PageShell";
-import { products } from "@/content/site";
+import { visibleProducts } from "@/content/site";
 import { productDetails } from "@/content/pages";
 
-const find = (slug: string) => products.find((p) => p.key === slug);
+const find = (slug: string) => visibleProducts.find((p) => p.key === slug);
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.key }));
+  return visibleProducts.map((p) => ({ slug: p.key }));
 }
 export const dynamicParams = false;
 

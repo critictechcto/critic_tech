@@ -1,6 +1,8 @@
 /* ── Products (#products) — two real products, each with a live sample demo ── */
 .pd-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .pd-grid { grid-template-columns: repeat(2, 1fr); } }
+/* one visible product: a single centred card instead of half an empty row */
+@media (min-width: 900px) { .pd-grid.one { grid-template-columns: minmax(0, 640px); justify-content: center; } }
 .pd-card { border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; min-width: 0; }
 .pd-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .pd-card h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.035em; }
