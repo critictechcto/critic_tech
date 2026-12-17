@@ -41,11 +41,13 @@ export function Footer() {
               <li><Link href="/contact/">Start a project</Link></li>
               <li><a className="f-nowrap" href={site.whatsapp.href} rel="noopener">WhatsApp {site.whatsapp.display}</a></li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li>
-                <a href={catalogue.href} download>
-                  {catalogue.label} <span className="f-meta">PDF</span>
-                </a>
-              </li>
+              {catalogue.enabled && (
+                <li>
+                  <a href={catalogue.href} download>
+                    {catalogue.label} <span className="f-meta">PDF</span>
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

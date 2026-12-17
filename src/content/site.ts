@@ -123,8 +123,10 @@ export const work: { key: WorkKey; name: string; sector: string; place?: string;
   { key: "advent-tours", name: "Advent Tours", sector: "Travel", built: "Curated trips website", url: "https://adventtours.co.in", host: "adventtours.co.in" },
 ];
 
-/* Company catalogue (Canva export, 7 pages) — public/critic-tech-catalogue.pdf */
-export const catalogue = { href: "/critic-tech-catalogue.pdf", label: "Company catalogue", meta: "PDF · 7 pages · 23 MB" };
+/* Company catalogue (Canva export, 7 pages) — public/critic-tech-catalogue.pdf
+   Turned off at user request Dec 2026: the links are hidden and the PDF is parked in assets/ so its URL is not served.
+   To bring back: set enabled: true and move assets/critic-tech-catalogue.pdf back to public/. */
+export const catalogue = { enabled: false, href: "/critic-tech-catalogue.pdf", label: "Company catalogue", meta: "PDF · 7 pages · 23 MB" };
 
 export const footerLinks = {
   work: [

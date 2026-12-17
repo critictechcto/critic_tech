@@ -50,6 +50,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      {catalogue.enabled && (
       <section className="pg-sec">
         <div className="wrap pg-two">
           <h2 className="pg-h2 rv">The <em>catalogue</em></h2>
@@ -64,6 +65,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      )}
       <CtaBand title={<>Want us to look closely at <em>yours</em>?</>} />
     </PageShell>
   );
