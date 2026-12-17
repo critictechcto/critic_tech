@@ -8,7 +8,7 @@ export const site = {
   /* search/share snippet (≤ 160 characters) */
   metaDescription: "critic tech builds custom AI, automation and software around your own problems — and reviews every screen and line before it ships.",
   location: "Tamil Nadu, India",
-  email: "hello@critictech.com",
+  email: "info@critictech.com",
   whatsapp: { display: "+91 94440 20862", href: "https://wa.me/919444020862" },
   url: "https://critictech.com",
   replyPromise: "within 1 working day", // TODO(phase 2): confirm with the team
