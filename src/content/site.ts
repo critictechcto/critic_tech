@@ -148,7 +148,7 @@ export const footerLinks = {
    ON (user, 2026-12-14) — the user is rewriting the flow and theme in the Typebot editor.
    Preview it on any page with ?bot in the URL. */
 export const chatbot = {
-  enabled: true,
+  enabled: false, // turned off at user request Dec 2026; set to true to bring the chat bubble back
   typebot: "faq-zjapkmw",
   apiHost: "https://chat.critictech.com",
 };
